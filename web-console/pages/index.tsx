@@ -13,6 +13,7 @@ import MediaLab from '@/components/MediaLab';
 
 import ForensicHeroBanner from '@/components/ForensicHeroBanner';
 import GuidedDemoBar from '@/components/GuidedDemoBar';
+import CaseOverviewWorkspace from '@/components/CaseOverviewWorkspace';
 
 export default function Dashboard() {
   const [caseId] = useState('CR-CYBER-2026-001');
@@ -96,7 +97,7 @@ export default function Dashboard() {
         <main className="p-6 max-w-[1720px] mx-auto w-full">
           {/* TAB 0: CASE OVERVIEW & MISSION BRIEF */}
           {activeTab === 'brief' && (
-            <div className="max-w-6xl mx-auto py-2 animate-in fade-in duration-300">
+            <div className="w-full py-2 animate-in fade-in duration-300">
               {/* Guided 4-Step Judge Demo Bar - ONLY Rendered when Demo is clicked on login */}
               {isDemoMode && (
                 <GuidedDemoBar
@@ -106,8 +107,8 @@ export default function Dashboard() {
                 />
               )}
 
-              {/* Explanatory Value Banner / Mission Brief */}
-              <ForensicHeroBanner caseId={caseId} onNavigate={(tab) => setActiveTab(tab)} />
+              {/* Rich Case Overview Dossier */}
+              <CaseOverviewWorkspace caseId={caseId} onNavigate={(tab) => setActiveTab(tab)} />
             </div>
           )}
 

@@ -8,14 +8,14 @@ interface SidebarProps {
 }
 
 export default function WorkbenchSidebar({ activeTab, setActiveTab }: SidebarProps) {
-  const navItems: Array<{ id: TabType; label: string; icon: string }> = [
-    { id: 'brief', label: 'Case Overview & Brief', icon: 'shield' },
-    { id: 'overview', label: 'Attack Topology & Copilot', icon: 'hub' },
-    { id: 'ingestion', label: 'Evidence Intake & Hashes', icon: 'fingerprint' },
-    { id: 'timeline', label: 'Super-Timeline Engine', icon: 'reorder' },
+  const navItems: Array<{ id: TabType; label: string; icon: string; step?: string }> = [
+    { id: 'brief', label: 'Case Brief & Overview', icon: 'shield' },
+    { id: 'ingestion', label: '1. Evidence Intake & Hashes', icon: 'fingerprint' },
+    { id: 'overview', label: '2. Attack Topology & Copilot', icon: 'hub' },
+    { id: 'timeline', label: '3. Super-Timeline Engine', icon: 'reorder' },
     { id: 'hypothesis', label: 'Hypothesis Studio (F8.7)', icon: 'science' },
     { id: 'media', label: 'AI Media Forgery Lab', icon: 'perm_media' },
-    { id: 'certificate', label: 'BSA Sec 63 Court Cert', icon: 'verified' },
+    { id: 'certificate', label: '4. BSA Sec 63 Court Cert', icon: 'verified' },
   ];
 
   return (
