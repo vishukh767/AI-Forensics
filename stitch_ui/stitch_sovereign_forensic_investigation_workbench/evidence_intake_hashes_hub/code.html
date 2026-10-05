@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error-container":"#ffdad6","on-surface":"#dfe2ef","tertiary-container":"#f2b719","surface-container-low":"#181b25","on-primary-fixed":"#001f25","on-tertiary-fixed-variant":"#5c4300","secondary-fixed-dim":"#45dfa4","surface-bright":"#353943","surface-tint":"#2fd9f4","background":"#0f131c","on-secondary":"#003825","on-primary":"#00363e","tertiary":"#ffd785","on-secondary-fixed-variant":"#005137","surface-variant":"#31353f","error-container":"#93000a","secondary-container":"#00bd85","secondary":"#45dfa4","tertiary-fixed":"#ffdf9f","on-tertiary-fixed":"#261a00","error":"#ffb4ab","on-tertiary":"#402d00","on-primary-fixed-variant":"#004e5a","primary-container":"#22d3ee","inverse-on-surface":"#2c303a","on-background":"#dfe2ef","surface-container-high":"#262a34","outline":"#859397","inverse-primary":"#006877","surface-container":"#1c1f29","inverse-surface":"#dfe2ef","on-error":"#690005","primary":"#8aebff","primary-fixed-dim":"#2fd9f4","on-secondary-container":"#00452e","on-secondary-fixed":"#002114","secondary-fixed":"#68fcbf","primary-fixed":"#a2eeff","on-surface-variant":"#bbc9cd","surface-container-highest":"#31353f","surface-dim":"#0f131c","outline-variant":"#3c494c","on-primary-container":"#005763","surface-container-lowest":"#0a0e17","surface":"#0f131c","tertiary-fixed-dim":"#f9bd22","on-tertiary-container":"#654a00"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-sm":"0.375rem","margin-desktop":"1.5rem","margin":"0.75rem","gutter-desktop":"1rem","space-xl":"1.75rem","space-md":"0.75rem","space-lg":"1.25rem","gutter":"0.75rem"},"fontFamily":{"label-lg":["JetBrains Mono"],"body-sm":["Geist"],"body-md":["Geist"],"body-lg":["Geist"],"headline-lg":["Geist"],"label-md":["JetBrains Mono"],"headline-xl-mobile":["Geist"],"mono-data-sm":["JetBrains Mono"],"headline-md":["Geist"],"mono-data":["JetBrains Mono"],"headline-xl":["Geist"],"label-sm":["JetBrains Mono"],"headline-sm":["Geist"]},"fontSize":{"label-lg":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.05em","fontWeight":"600"}],"body-sm":["0.75rem",{"lineHeight":"1rem","fontWeight":"400"}],"body-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"body-lg":["1rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"headline-lg":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.02em","fontWeight":"600"}],"label-md":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.06em","fontWeight":"500"}],"headline-xl-mobile":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.02em","fontWeight":"600"}],"mono-data-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.02em","fontWeight":"400"}],"headline-md":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.015em","fontWeight":"500"}],"mono-data":["0.8125rem",{"lineHeight":"1.125rem","letterSpacing":"0em","fontWeight":"400"}],"headline-xl":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.025em","fontWeight":"600"}],"label-sm":["0.625rem",{"lineHeight":"0.75rem","letterSpacing":"0.08em","fontWeight":"500"}],"headline-sm":["1.125rem",{"lineHeight":"1.5rem","letterSpacing":"-0.01em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface-container-lowest text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-container-low border-b border-outline-variant/30 flex items-center justify-between px-gutter-desktop"><div class="flex items-center gap-space-md"><img alt="IDFF Sovereign Forensics Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XIgIfgzh-W44_xrm9iQCr7J_tBQh-Netw8eJwj9bBJu7ShaJmG-1qBl4fxXXd7O_AYsSi0z8uiX3uLlDa_qF6oayMQL4rk9R-5vFNn0p6WMTOOcTLJH0MOgy_1YLnS-H96FxFUp1yPlFg3N3DXv4CiZQVj2uQSXVIfww1LlnWp4ib3zz5y5M2y57RZVa4f3JJxYfp8NB8JRIAUbhpgGx3WXjvzV7-_-3vix8dzoI4-1gR7YLM9R-GJhQ"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-wider uppercase font-bold">IDFF // SOVEREIGN FORENSICS</span><div class="flex items-center gap-space-sm"><span class="font-label-sm text-label-sm px-space-xs bg-surface-container text-on-surface-variant rounded border border-outline-variant/40 font-mono">CASE: CR-CYBER-2026-001</span><span class="font-label-sm text-label-sm px-space-xs bg-secondary-container/20 text-secondary border border-secondary/40 rounded flex items-center gap-1 font-mono"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>SECURE AIR-GAP: OPTICAL DIODE ACTIVE</span></div></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-md border-r border-outline-variant/30 pr-space-md"><div class="flex flex-col items-end"><span class="font-label-sm text-label-sm text-on-surface-variant font-mono uppercase">Enclave Link Status</span><span class="font-mono-data-sm text-mono-data-sm text-secondary flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>127.0.0.1:8080 [FASTAPI ENGINE ACTIVE]</span></div><div class="flex flex-col items-end"><span class="font-label-sm text-label-sm text-on-surface-variant font-mono uppercase">Dual Synchronization</span><span class="font-mono-data-sm text-mono-data-sm text-primary font-mono">UTC 08:42:19 | IST 14:12:19</span></div></div><div class="flex items-center gap-space-sm"><div class="flex flex-col items-end mr-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant font-mono">EXAMINER CREDENTIAL</span><span class="font-mono-data-sm text-mono-data-sm text-tertiary font-mono font-semibold">EXP-7049 (CERT-IN L3)</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-low border-r border-outline-variant/30 z-40 flex flex-col justify-between py-space-md"><div class="flex flex-col gap-space-sm px-space-sm"><div class="px-space-sm py-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-mono">Operational Modules</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-surface-container-high text-primary border-l-2 border-primary"><a class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="attack-topology-and-copilot" href="#"><span class="material-symbols-outlined text-[18px]">hub</span>Attack Topology & Copilot</a><a class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="evidence-intake-and-hashes" href="#"><span class="material-symbols-outlined text-[18px]">fingerprint</span>Evidence Intake & Hashes</a><a class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="super-timeline-engine" href="#"><span class="material-symbols-outlined text-[18px]">reorder</span>Super-Timeline Engine</a><a class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="hypothesis-studio" href="#"><span class="material-symbols-outlined text-[18px]">science</span>Hypothesis Studio (F8.7)</a><a class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="ai-media-forgery-lab" href="#"><span class="material-symbols-outlined text-[18px]">perm_media</span>AI Media Forgery Lab</a><a class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="bsa-sec-63-court-cert" href="#"><span class="material-symbols-outlined text-[18px]">verified</span>BSA Sec 63 Court Cert</a></nav></div><div class="px-space-md py-space-sm border-t border-outline-variant/30 flex flex-col gap-space-xs"><div class="flex items-center justify-between text-on-surface-variant font-mono text-label-sm"><span class="font-label-sm text-label-sm">HW-WRITE-BLOCK:</span><span class="font-label-sm text-label-sm text-secondary font-bold">ENGAGED</span></div><div class="flex items-center justify-between text-on-surface-variant font-mono text-label-sm"><span class="font-label-sm text-label-sm">HASH INTEGRITY:</span><span class="font-label-sm text-label-sm text-primary font-bold">BIT-MATCH</span></div><div class="text-[10px] text-outline font-mono mt-space-xs truncate">SHA256: 9e8a...c341</div></div></aside><div class="pl-64"><main class="relative pt-16 min-h-screen bg-surface-container-lowest w-full px-gutter-desktop"><div class="flex flex-col w-full">
+<div class="flex flex-col gap-space-md py-space-md">
+<!-- SUB-BAR METRICS & STATUTORY BANNER -->
+<div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-space-md bg-surface-container-low p-space-md rounded-xl shadow-xl">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 rounded text-[10px] font-label-sm uppercase tracking-wider font-mono bg-primary/10 text-primary">ISO/IEC 27037 PROTOCOL</span>
+<span class="px-space-xs py-0.5 rounded text-[10px] font-label-sm uppercase tracking-wider font-mono bg-secondary/10 text-secondary">BSA 2023 SEC 63 COMPLIANT</span>
+<span class="px-space-xs py-0.5 rounded text-[10px] font-label-sm uppercase tracking-wider font-mono bg-tertiary/10 text-tertiary font-bold">AIR-GAP OPTICAL BUS</span>
+</div>
+<div class="flex items-center gap-space-sm mt-1">
+<span class="material-symbols-outlined text-primary text-[20px]">shield_lock</span>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight font-semibold">Non-Destructive Bitstream Acquisition & Cryptographic Dual-Hash Verification</h1>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-mono">ENCLAVE: IDFF-NDLS-AIRGAP-09 // TARGET SESSION: MASTER-INGEST-VOL-4 // CASENO: CR-CYBER-2026-001</p>
+</div>
+<!-- HARDWARE WRITE-BLOCKER WIDGET -->
+<div class="flex items-center gap-space-md bg-surface-container-lowest px-space-md py-space-sm rounded-lg shadow-inner w-full xl:w-auto">
+<div class="relative flex items-center justify-center w-10 h-10 rounded-lg bg-secondary/10 text-secondary">
+<span class="material-symbols-outlined text-[24px]">lock</span>
+<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-secondary animate-ping"></span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md text-secondary font-mono font-bold tracking-wider uppercase">HW-WB: ENGAGED</span>
+<span class="px-1.5 py-0.2 rounded text-[9px] font-mono bg-secondary text-on-secondary font-bold">READ-ONLY</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface truncate">Tableau Forensic Bridge T8u (USB 3.0)</span>
+<div class="flex items-center gap-space-sm text-[10px] font-mono text-outline">
+<span>TX_BYTES: <strong class="text-on-surface">132.65 GB</strong></span>
+<span>RX_WRITTEN: <strong class="text-secondary font-bold">0 BYTES</strong></span>
+<span class="text-primary">PORT: /dev/sdb (LOCKED)</span>
+</div>
+</div>
+<div class="hidden sm:flex flex-col items-end pl-space-md border-l border-outline-variant/30 text-right font-mono">
+<span class="font-label-sm text-label-sm text-outline">HARDWARE CRYPTO CORE</span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary font-bold">BLAKE3 HW ACCEL ACTIVE</span>
+<span class="font-mono-data-sm text-mono-data-sm text-on-surface-variant">THROUGHPUT: 412 MB/s</span>
+</div>
+</div>
+</div>
+<!-- MAIN TWO-COLUMN FORENSIC WORKBENCH (GRID 12 COL) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md">
+<!-- LEFT: INGESTION ZONE + DUAL HASH COMPARATOR + ACTIVE INGESTION TABLE (8 COLS) -->
+<div class="xl:col-span-8 flex flex-col gap-space-md min-w-0">
+<!-- MULTI-SOURCE SECURE DROPZONE -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-lg flex flex-col gap-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">cloud_sync</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Multi-Source Ingestion Dropzone</span>
+<span class="font-mono text-[11px] text-on-surface-variant bg-surface-container px-2 py-0.5 rounded ml-2">IMMUTABLE BITSTREAM PIPELINE</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-mono-data-sm text-mono-data-sm text-on-surface-variant">AIR-GAP DIODE:</span>
+<span class="font-mono text-label-sm text-secondary font-bold uppercase">PHYSICALLY ISOLATED</span>
+</div>
+</div>
+<!-- DROP DRAG INTERACTIVE CONTAINER -->
+<div class="relative group bg-surface-container-lowest/80 rounded-lg p-space-lg flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-150 hover:bg-surface-container-high/40" id="drop-area">
+<div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-105 transition-transform duration-100 mb-space-sm shadow-md">
+<span class="material-symbols-outlined text-[32px]">system_update_alt</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-tight">Drop Evidence Bitstream or Forensic Container</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-lg mt-1">Automatic optical parsing and streaming byte-by-byte hardware-level dual hashing (SHA-256 + BLAKE3). Native memory write-protection enforced by OS kernel filter.</p>
+<!-- ACCEPTED FORENSIC FORMAT PILLS -->
+<div class="flex flex-wrap items-center justify-center gap-space-xs mt-space-md">
+<span class="px-space-sm py-1 bg-surface-container-high text-primary font-mono text-[11px] rounded flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">save</span> RAW E01 / DD (Physical Bitstream)
+              </span>
+<span class="px-space-sm py-1 bg-surface-container-high text-secondary font-mono text-[11px] rounded flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">router</span> PCAP / PCAPNG (Network Dump)
+              </span>
+<span class="px-space-sm py-1 bg-surface-container-high text-tertiary font-mono text-[11px] rounded flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">cell_tower</span> Indian Telecom CDR (CSV/XLSX)
+              </span>
+<span class="px-space-sm py-1 bg-surface-container-high text-on-surface font-mono text-[11px] rounded flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">receipt_long</span> UPI / NPCI Financial Logs
+              </span>
+<span class="px-space-sm py-1 bg-surface-container-high text-outline font-mono text-[11px] rounded flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]">terminal</span> Windows EVTX Logs
+              </span>
+</div>
+<!-- ACTION BUTTONS -->
+<div class="flex items-center gap-space-sm mt-space-md">
+<button class="bg-primary hover:bg-primary-fixed-dim text-on-primary font-label-lg text-label-lg px-space-md py-space-sm rounded transition-all shadow-md hover:shadow-primary/30 flex items-center gap-1.5 font-bold uppercase tracking-wider" id="calcDigestBtn">
+<span class="material-symbols-outlined text-[18px]">calculate</span>
+                Calculate Cryptographic Digests
+              </button>
+<button class="bg-surface-container-high hover:bg-surface-bright text-on-surface font-label-lg text-label-lg px-space-md py-space-sm rounded transition-all flex items-center gap-1.5 uppercase font-mono">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+                Select Raw Mount / Volume
+              </button>
+</div>
+<input class="hidden" id="evidenceFileInput" multiple="" type="file"/>
+</div>
+<!-- WRITE-PROTECTION ACTIVE WARNING BANNER -->
+<div class="flex items-center justify-between bg-error-container/20 px-space-sm py-1.5 rounded text-error font-mono text-[11px]">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+<span class="font-bold uppercase tracking-wide">Kernel Physical Interceptor:</span>
+<span>Raw writes blocked across all bus targets. Target inode read operations will NOT alter atime or ctime.</span>
+</div>
+<span class="font-bold">STATUS: COMPLIANT</span>
+</div>
+</div>
+<!-- REAL-TIME DUAL-STREAM HASHER HUD / PROGRESS BAR -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-lg flex flex-col gap-space-sm" id="hashing-engine-card">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">memory</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Real-Time Ingestion Engine: Current Stream</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-secondary/10 text-secondary font-bold">STREAM 04: DISK_IMAGE_SRV04.E01</span>
+</div>
+<div class="flex items-center gap-space-md font-mono text-label-sm">
+<span class="text-on-surface-variant">THROUGHPUT: <span class="text-primary font-bold">540.2 MB/s</span></span>
+<span class="text-on-surface-variant">BLOCK ACCURACY: <span class="text-secondary font-bold">100.00%</span></span>
+</div>
+</div>
+<!-- STREAM DETAILS & METRICS -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm bg-surface-container-lowest p-space-sm rounded-lg">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase font-mono">Cryptographic Core 1</span>
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-mono-data text-primary font-bold">SHA-256 (NIST FIPS 180-4)</span>
+<span class="text-[10px] text-secondary font-mono">MATCHED</span>
+</div>
+<span class="font-mono text-[11px] text-on-surface-variant truncate mt-0.5" id="live-sha256-display">8a7c934293f01bc743e0192837bc901a83b1f...</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase font-mono">Cryptographic Core 2</span>
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-mono-data text-secondary font-bold">BLAKE3 (Tree Hash Par.)</span>
+<span class="text-[10px] text-secondary font-mono">MATCHED</span>
+</div>
+<span class="font-mono text-[11px] text-on-surface-variant truncate mt-0.5" id="live-blake3-display">4d90abf1920834ecbd7890123ef120989a12...</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-outline uppercase font-mono">Acquisition Integrity</span>
+<div class="flex items-center justify-between">
+<span class="font-mono-data text-mono-data text-tertiary font-bold">Zero-Bit Invariance</span>
+<span class="text-[10px] text-primary font-mono">137,438,953,472 Bytes</span>
+</div>
+<span class="font-mono text-[11px] text-secondary truncate mt-0.5 font-bold">PASS (DELTA: 0x00000000)</span>
+</div>
+</div>
+<!-- PROGRESS VISUALIZATION -->
+<div class="flex flex-col gap-1 mt-1">
+<div class="flex items-center justify-between font-mono text-[11px]">
+<span class="text-on-surface-variant">Dual-Pass Synchronous Digest Calculation</span>
+<span class="text-primary font-bold">100% COMPLETE // VERIFIED</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary via-secondary to-primary-container w-full rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- ACTIVE INGESTION & BIT-INVARIANT VALIDATION TABLE -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-lg flex flex-col gap-space-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">verified</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Active Ingestion & Bit-Invariant Validation Registry</h3>
+</div>
+<span class="font-mono text-[11px] text-on-surface-variant">Statutory Chain of Evidence Registry under BSA-2023 Sec 63 / Sec 65B</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface font-mono text-[11px] flex items-center gap-1 transition-all" onclick="recalculateAllHashes()">
+<span class="material-symbols-outlined text-[14px]">refresh</span> Verify All Hashes
+              </button>
+<button class="px-space-sm py-1 rounded bg-surface-container-high text-primary hover:bg-surface-bright font-mono text-[11px] flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[14px]">download</span> Export Ledger CSV
+              </button>
+</div>
+</div>
+<!-- INGESTION TABLE -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-on-surface-variant font-mono text-[10px] uppercase tracking-wider">
+<th class="py-2.5 px-3">Evidence Item / Type</th>
+<th class="py-2.5 px-3">Size / Blocks</th>
+<th class="py-2.5 px-3">Dual-Cryptographic Digests</th>
+<th class="py-2.5 px-3">Validation Status</th>
+<th class="py-2.5 px-3">Acquisition Officer</th>
+<th class="py-2.5 px-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 text-on-surface font-body-sm text-body-sm">
+<!-- ROW 1: E01 RAW BITSTREAM -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">hard_drive</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-mono-data text-mono-data font-bold text-on-surface">disk_image_srv04.E01</span>
+<span class="font-mono text-[10px] text-on-surface-variant uppercase">Physical Bitstream // Expert Witness Format</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-mono text-mono-data-sm text-on-surface">
+<span class="font-bold text-primary">128.00 GB</span>
+<div class="text-[10px] text-outline">268,435,456 sectors</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5 font-mono text-[10px]">
+<div class="flex items-center gap-1.5">
+<span class="text-outline uppercase font-semibold w-12">SHA256:</span>
+<span class="text-on-surface select-all bg-surface-container-lowest px-1 rounded">8a7c8801bfe49a712...3b1f</span>
+<button class="text-primary hover:text-white material-symbols-outlined text-[13px]" onclick="copyHash('8a7c8801bfe49a712170ccb43890bbfe192837bc901a83b1f')" title="Copy full SHA256">content_copy</button>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-secondary uppercase font-semibold w-12">BLAKE3:</span>
+<span class="text-secondary select-all bg-surface-container-lowest px-1 rounded">4d90abf1920834ecb...9a12</span>
+<button class="text-secondary hover:text-white material-symbols-outlined text-[13px]" onclick="copyHash('4d90abf1920834ecbd7890123ef120989a12bc8971239847120')" title="Copy full BLAKE3">content_copy</button>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary/10 text-secondary font-mono text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                      BIT-INVARIANT VERIFIED
+                    </span>
+<div class="text-[10px] text-on-surface-variant font-mono mt-0.5">ZERO-DELTA VERIFIED</div>
+</td>
+<td class="py-3 px-3 font-mono text-mono-data-sm">
+<span class="text-on-surface font-semibold">Insp. R. Sharma</span>
+<div class="text-[10px] text-outline">CyPAD Delhi Police (ID 4092)</div>
+</td>
+<td class="py-3 px-3 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-primary" onclick="showInspectModal('disk_image_srv04.E01')" title="Deep Hex Stream Inspector">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-tertiary" title="Download Form 65B Attachment">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 2: PCAP NETWORK DUMP -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">dns</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-mono-data text-mono-data font-bold text-on-surface">perimeter_pcap_20260324.pcapng</span>
+<span class="font-mono text-[10px] text-on-surface-variant uppercase">Full Packet Capture (Span Tap)</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-mono text-mono-data-sm text-on-surface">
+<span class="font-bold text-primary">4.20 GB</span>
+<div class="text-[10px] text-outline">18,924,110 frames</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5 font-mono text-[10px]">
+<div class="flex items-center gap-1.5">
+<span class="text-outline uppercase font-semibold w-12">SHA256:</span>
+<span class="text-on-surface select-all bg-surface-container-lowest px-1 rounded">f12a99cd10328be...78dc</span>
+<button class="text-primary hover:text-white material-symbols-outlined text-[13px]" onclick="copyHash('f12a99cd10328be981273901a82bc878dc90192837bc901a83b1f')" title="Copy SHA256">content_copy</button>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-secondary uppercase font-semibold w-12">BLAKE3:</span>
+<span class="text-secondary select-all bg-surface-container-lowest px-1 rounded">b8832a819cd7091...01c4</span>
+<button class="text-secondary hover:text-white material-symbols-outlined text-[13px]" onclick="copyHash('b8832a819cd709123847290192a8301c489123871239847120')" title="Copy BLAKE3">content_copy</button>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary/10 text-primary font-mono text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                      HASH MATCH 100%
+                    </span>
+<div class="text-[10px] text-on-surface-variant font-mono mt-0.5">TAP CAPTURE SEALED</div>
+</td>
+<td class="py-3 px-3 font-mono text-mono-data-sm">
+<span class="text-on-surface font-semibold">Insp. R. Sharma</span>
+<div class="text-[10px] text-outline">CyPAD Delhi Police (ID 4092)</div>
+</td>
+<td class="py-3 px-3 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-primary" onclick="showInspectModal('perimeter_pcap_20260324.pcapng')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-tertiary">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 3: INDIAN TELECOM CDR -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">cell_tower</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-mono-data text-mono-data font-bold text-on-surface">airtel_cdr_suspect_tower.csv</span>
+<span class="font-mono text-[10px] text-tertiary uppercase">Indian Telecom CDR // Airtel LEA Node</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-mono text-mono-data-sm text-on-surface">
+<span class="font-bold text-primary">450.00 MB</span>
+<div class="text-[10px] text-outline">1,842,000 Tower Calls</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5 font-mono text-[10px]">
+<div class="flex items-center gap-1.5">
+<span class="text-outline uppercase font-semibold w-12">SHA256:</span>
+<span class="text-on-surface select-all bg-surface-container-lowest px-1 rounded">3c91a0034b7f891...aa22</span>
+<button class="text-primary hover:text-white material-symbols-outlined text-[13px]" onclick="copyHash('3c91a0034b7f89192837bc901a83b1faa220912837bc901a83b1f')" title="Copy SHA256">content_copy</button>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-secondary uppercase font-semibold w-12">BLAKE3:</span>
+<span class="text-secondary select-all bg-surface-container-lowest px-1 rounded">91faee810934002...e543</span>
+<button class="text-secondary hover:text-white material-symbols-outlined text-[13px]" onclick="copyHash('91faee81093400289123871239847120e5430192837bc901a83b1f')" title="Copy BLAKE3">content_copy</button>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary/10 text-secondary font-mono text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+                      BIT-INVARIANT VERIFIED
+                    </span>
+<div class="text-[10px] text-tertiary font-mono mt-0.5">IMEI & IMSI IDENTIFIERS EXTRACTED</div>
+</td>
+<td class="py-3 px-3 font-mono text-mono-data-sm">
+<span class="text-on-surface font-semibold">Nodal Off. Bharti Airtel</span>
+<div class="text-[10px] text-outline">Direct Secure Lawful Intercept (LEA)</div>
+</td>
+<td class="py-3 px-3 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-primary" onclick="showInspectModal('airtel_cdr_suspect_tower.csv')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-tertiary">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 4: NPCI FINANCIAL DUMP -->
+<tr class="hover:bg-surface-container/60 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-mono-data text-mono-data font-bold text-on-surface">npci_upi_fastlog_txn.json</span>
+<span class="font-mono text-[10px] text-on-surface-variant uppercase">NPCI UPI Server Switch Log (JSONL)</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3 font-mono text-mono-data-sm text-on-surface">
+<span class="font-bold text-primary">18.00 MB</span>
+<div class="text-[10px] text-outline">12,410 RRN Txns</div>
+</td>
+<td class="py-3 px-3">
+<div class="flex flex-col gap-0.5 font-mono text-[10px]">
+<div class="flex items-center gap-1.5">
+<span class="text-outline uppercase font-semibold w-12">SHA256:</span>
+<span class="text-on-surface select-all bg-surface-container-lowest px-1 rounded">77d29bc01928091...33ee</span>
+<button class="text-primary hover:text-white material-symbols-outlined text-[13px]" onclick="copyHash('77d29bc0192809192837bc901a83b1f33ee0192837bc901a83b1f')" title="Copy SHA256">content_copy</button>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="text-secondary uppercase font-semibold w-12">BLAKE3:</span>
+<span class="text-secondary select-all bg-surface-container-lowest px-1 rounded">c40139281a8b901...881b</span>
+<button class="text-secondary hover:text-white material-symbols-outlined text-[13px]" onclick="copyHash('c40139281a8b90189123871239847120881b0192837bc901a83b1f')" title="Copy BLAKE3">content_copy</button>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-secondary-container/20 text-secondary font-mono text-label-sm font-bold shadow-sm">
+<span class="material-symbols-outlined text-[14px]">token</span>
+                      BLOCKCHAIN NOTARIZED
+                    </span>
+<div class="text-[10px] text-secondary font-mono mt-0.5">NPCI ROOT HSM SIGNED</div>
+</td>
+<td class="py-3 px-3 font-mono text-mono-data-sm">
+<span class="text-on-surface font-semibold">CERT-In FinCERT Lead</span>
+<div class="text-[10px] text-outline">RBI Cyber Security Framework Sub.</div>
+</td>
+<td class="py-3 px-3 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-primary" onclick="showInspectModal('npci_upi_fastlog_txn.json')">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-bright text-tertiary">
+<span class="material-symbols-outlined text-[16px]">receipt_long</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- SUMMARY FOOTER BANNER -->
+<div class="flex flex-col sm:flex-row items-center justify-between p-space-sm bg-surface-container-lowest rounded-lg font-mono text-[11px] gap-2">
+<div class="flex items-center gap-space-sm text-on-surface-variant">
+<span>TOTAL INGESTION: <strong class="text-on-surface">132.67 GB</strong></span>
+<span>VERIFIED STREAMS: <strong class="text-secondary">4 of 4</strong></span>
+<span>PARALLEL INTEGRITY WORKERS: <strong class="text-primary">16 Threads</strong></span>
+</div>
+<div class="flex items-center gap-space-xs text-outline">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified_user</span>
+<span>NIST SP 800-86 COMPLIANCE SEAL ATTACHED</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT: CHAIN OF CUSTODY (CoC) LEDGER AUDIT LOG + STATUTORY FORMS (4 COLS) -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<!-- COC IMMUTABLE AUDIT TRAIL CARD -->
+<div class="bg-surface-container-low rounded-xl p-space-md shadow-lg flex flex-col gap-space-sm h-full">
+<div class="flex items-center justify-between pb-space-xs border-b border-outline-variant/20">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">history_edu</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Chain of Custody (CoC)</span>
+</div>
+<span class="font-mono text-[10px] px-2 py-0.5 rounded bg-secondary/15 text-secondary font-bold">IMMUTABLE LOG</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Tamper-evident legal audit log tracking physical and logical custodian handovers from seizure to judicial admissibility.
+          </p>
+<!-- TIMELINE LOG ENTRIES -->
+<div class="flex flex-col gap-space-md my-space-xs relative before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-outline-variant/30">
+<!-- TIMELINE EVENT 1 -->
+<div class="flex items-start gap-space-sm relative">
+<div class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-mono text-[11px] font-bold z-10 shadow-md">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+</div>
+<div class="flex flex-col bg-surface-container-lowest p-space-sm rounded-lg flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[10px] text-secondary font-bold uppercase tracking-wider">Custody Handover Finalized</span>
+<span class="font-mono text-[10px] text-outline">Today, 13:40 IST</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface font-semibold mt-1">Transferred: CyPAD -> CERT-In Forensic Lab</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Physically received in anti-static tamper bag #DEL-2026-981 by Examiner EXP-7049. Hardware seal bar confirmed intact.
+                </p>
+<div class="mt-2 pt-2 border-t border-outline-variant/20 flex items-center justify-between font-mono text-[10px]">
+<span class="text-outline">PKI Signature: <strong class="text-primary font-bold">VALID (RSA-4096)</strong></span>
+<span class="text-secondary">DSC CERT-IN L3</span>
+</div>
+</div>
+</div>
+<!-- TIMELINE EVENT 2 -->
+<div class="flex items-start gap-space-sm relative">
+<div class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono text-[11px] font-bold z-10 shadow-md">
+<span class="material-symbols-outlined text-[14px]">save</span>
+</div>
+<div class="flex flex-col bg-surface-container-lowest p-space-sm rounded-lg flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[10px] text-primary font-bold uppercase tracking-wider">Physical Bitstream Seized</span>
+<span class="font-mono text-[10px] text-outline">24 Mar 2026, 21:15 IST</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface font-semibold mt-1">Acquisition at Data Center Site</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Seizure conducted under warrant CR-CYBER-2026-001 by IO Insp. R. Sharma. Tableau T8u hardware write block engaged on SCSI bridge.
+                </p>
+<div class="mt-2 pt-2 border-t border-outline-variant/20 font-mono text-[10px] text-outline">
+<span>WITNESSES: P. Verma (Panch-1), A. Nair (Panch-2)</span>
+</div>
+</div>
+</div>
+<!-- TIMELINE EVENT 3 -->
+<div class="flex items-start gap-space-sm relative">
+<div class="w-6 h-6 rounded-full bg-tertiary text-on-tertiary flex items-center justify-center font-mono text-[11px] font-bold z-10 shadow-md">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+</div>
+<div class="flex flex-col bg-surface-container-lowest p-space-sm rounded-lg flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[10px] text-tertiary font-bold uppercase tracking-wider">Dual Cryptographic Genesis</span>
+<span class="font-mono text-[10px] text-outline">24 Mar 2026, 22:50 IST</span>
+</div>
+<span class="font-mono-data text-mono-data text-on-surface font-semibold mt-1">First-Order Hashes Recorded</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  NIST FIPS 180-4 SHA256 and BLAKE3 recorded in site seizure memo. Digital ledger committed.
+                </p>
+<div class="mt-2 pt-2 border-t border-outline-variant/20 font-mono text-[10px] text-secondary">
+<span>HASH INTEGRITY: VERIFIED IDENTICAL</span>
+</div>
+</div>
+</div>
+</div>
+<!-- DIGITAL ATTESTATION FORM & ACTIONS -->
+<div class="bg-surface-container p-space-sm rounded-lg flex flex-col gap-space-xs mt-auto">
+<div class="flex items-center justify-between">
+<span class="font-mono text-[11px] text-on-surface-variant font-bold uppercase">BSA Statutory Documents</span>
+<span class="text-[10px] font-mono text-tertiary">COURT ADMISSIBLE</span>
+</div>
+<div class="flex flex-col gap-1.5 mt-1">
+<button class="w-full bg-secondary hover:bg-secondary-fixed text-on-secondary py-2 px-space-sm rounded font-label-md text-label-md font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-md transition-all" onclick="generateCoCForm()">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+                Generate CoC Form 1-A (Section 63)
+              </button>
+<button class="w-full bg-surface-container-high hover:bg-surface-bright text-on-surface py-2 px-space-sm rounded font-label-md text-label-md font-medium uppercase tracking-wider flex items-center justify-center gap-2 transition-all" onclick="downloadAffidavit()">
+<span class="material-symbols-outlined text-[16px]">edit_document</span>
+                Examiner Certificate (Form 65B/63)
+              </button>
+</div>
+<!-- AIRGAP CRYPTO CHIP STATUS -->
+<div class="mt-2 pt-2 border-t border-outline-variant/30 flex items-center justify-between text-[10px] font-mono text-outline">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> HSM Token: NitroKey Pro v3
+              </span>
+<span class="text-primary">PIN SECURED</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- HEX STREAM LIVE BIT VIEWER DRAWER / MODAL SIMULATOR (HIDDEN BY DEFAULT) -->
+<div class="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-md hidden items-center justify-center p-space-md" id="inspect-modal">
+<div class="bg-surface-container-low max-w-4xl w-full rounded-xl p-space-md shadow-2xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between pb-space-xs border-b border-outline-variant/20">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">terminal</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold" id="inspect-title">Hex Stream Inspector</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-mono bg-secondary/15 text-secondary font-bold">BITSTREAM READ-ONLY</span>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="closeInspectModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="bg-surface-container-lowest p-space-sm rounded-lg font-mono text-[11px] leading-relaxed text-on-surface overflow-x-auto max-h-72">
+<div class="text-outline mb-1">// OFFSET: 0x00000000 -> 0x00000050 | ENCODING: RAW BINARY LITTLE-ENDIAN</div>
+<div class="text-primary">00000000:  45 56 46 09 0d 0a ff 00  01 00 00 00 00 00 00 00  |EVF.............|</div>
+<div>00000010:  78 01 73 0d 62 60 60 60  f0 4f 2d 2e 49 4d 51 30  |x.s.b.O-.IMQ0|</div>
+<div>00000020:  34 32 30 34 36 31 35 33  37 32 04 b2 19 8c 8c 0c  |4204615372......|</div>
+<div>00000030:  4c 8c 4c cc 2c 0c 8d 0c  0d 0d cd 8c 8c cc 0c 2c  |L.L.,..........,|</div>
+<div>00000040:  00 b2 de 80 50 14 00 83  9a 19 28 00 00 00 00 00  |....P.....(.....|</div>
+<div class="text-secondary mt-2">// CRYPTOGRAPHIC RUNTIME VERIFICATION</div>
+<div class="text-secondary">Calculated SHA-256: 8a7c8801bfe49a712170ccb43890bbfe192837bc901a83b1f [MATCH]</div>
+<div class="text-secondary">Calculated BLAKE3 : 4d90abf1920834ecbd7890123ef120989a12bc8971239847120 [MATCH]</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-mono text-[11px] text-outline">Verified by: CERT-In Certified Digital Forensics Examiner EXP-7049</span>
+<button class="px-space-md py-1.5 bg-primary text-on-primary font-mono text-[12px] font-bold rounded" onclick="closeInspectModal()">CLOSE INSPECTOR</button>
+</div>
+</div>
+</div>
+<!-- TOAST NOTIFICATION CONTAINER -->
+<div class="fixed bottom-6 right-6 z-50 bg-surface-container-high text-on-surface px-space-md py-space-sm rounded-lg shadow-2xl border-l-4 border-secondary flex items-center gap-space-sm transform translate-y-20 opacity-0 transition-all duration-200" id="toast">
+<span class="material-symbols-outlined text-secondary" id="toast-icon">check_circle</span>
+<span class="font-mono text-label-md" id="toast-message">Hash successfully copied to clipboard.</span>
+</div>
+</div>
+</div>
+<script>
+  function showToast(message, isSuccess = true) {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-message');
+    const toastIcon = document.getElementById('toast-icon');
+    
+    toastMsg.innerText = message;
+    toastIcon.innerText = isSuccess ? 'check_circle' : 'info';
+    toastIcon.className = isSuccess ? 'material-symbols-outlined text-secondary' : 'material-symbols-outlined text-primary';
+    toast.className = toast.className.replace('translate-y-20 opacity-0', 'translate-y-0 opacity-100');
+    
+    setTimeout(() => {
+      toast.className = toast.className.replace('translate-y-0 opacity-100', 'translate-y-20 opacity-0');
+    }, 2800);
+  }
+
+  function copyHash(hashStr) {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(hashStr).then(() => {
+        showToast('Cryptographic Digest Copied: ' + hashStr.substring(0, 16) + '...');
+      });
+    } else {
+      showToast('Digest Copied: ' + hashStr.substring(0, 16) + '...');
+    }
+  }
+
+  function showInspectModal(filename) {
+    const modal = document.getElementById('inspect-modal');
+    document.getElementById('inspect-title').innerText = 'Hex Stream: ' + filename;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeInspectModal() {
+    const modal = document.getElementById('inspect-modal');
+    modal.classList.remove('flex');
+    modal.classList.add('hidden');
+  }
+
+  function generateCoCForm() {
+    showToast('Form 1-A Generated: Section 63 BSA Certified Ledger PDF Exported');
+  }
+
+  function downloadAffidavit() {
+    showToast('Affidavit 65B/63 drafted with cryptographically embedded digests.');
+  }
+
+  function recalculateAllHashes() {
+    const liveSha = document.getElementById('live-sha256-display');
+    const liveBlake = document.getElementById('live-blake3-display');
+    liveSha.innerText = "Recalculating stream blocks...";
+    liveBlake.innerText = "Synchronous verification in progress...";
+    
+    setTimeout(() => {
+      liveSha.innerText = "8a7c934293f01bc743e0192837bc901a83b1f... (MATCHED)";
+      liveBlake.innerText = "4d90abf1920834ecbd7890123ef120989a12... (MATCHED)";
+      showToast('All 4 bitstreams invariant check: 100% BIT-MATCH VERIFIED');
+    }, 600);
+  }
+
+  // Interactive drop area file intake simulation
+  const dropArea = document.getElementById('drop-area');
+  const fileInput = document.getElementById('evidenceFileInput');
+  const calcBtn = document.getElementById('calcDigestBtn');
+
+  dropArea.addEventListener('click', () => {
+    fileInput.click();
+  });
+
+  calcBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    recalculateAllHashes();
+  });
+
+  dropArea.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropArea.classList.add('bg-surface-container-high/60');
+  });
+
+  dropArea.addEventListener('dragleave', () => {
+    dropArea.classList.remove('bg-surface-container-high/60');
+  });
+
+  dropArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropArea.classList.remove('bg-surface-container-high/60');
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+      showToast('Ingesting: ' + e.dataTransfer.files[0].name + ' under HW-WB write protection');
+    }
+  });
+
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files.length > 0) {
+      showToast('Evidence Intake: ' + fileInput.files[0].name + ' queued for dual-hash generation');
+    }
+  });
+</script></main></div></body></html>

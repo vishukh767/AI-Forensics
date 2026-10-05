@@ -1,0 +1,64 @@
+services:
+  # 1. Immutable S3 Object Storage (Zenko Cloudserver)
+  minio:
+    image: zenko/cloudserver:latest
+    container_name: idff-minio
+    environment:
+      ENDPOINT: idff-minio
+      SCALITY_ACCESS_KEY_ID: idff_admin
+      SCALITY_SECRET_ACCESS_KEY: ForensicPassword2026!
+    ports:
+      - "9000:8000"
+    volumes:
+      - minio_data:/usr/src/app/localData
+    restart: unless-stopped
+
+  # 2. CASE / UCO Knowledge Graph Database
+  neo4j:
+    image: neo4j:5.18.0-community
+    container_name: idff-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/ForensicGraph2026!
+      NEO4J_PLUGINS: '["apoc"]'
+      NEO4J_dbms_security_procedures_unrestricted: "apoc.*"
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - neo4j_data:/data
+    restart: unless-stopped
+
+  # 3. Super-Timeline High-Throughput Analytics Engine
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3
+    container_name: idff-clickhouse
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: ForensicTimeline2026!
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+    ports:
+      - "8123:8123"
+      - "9009:9009"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+    restart: unless-stopped
+
+  # 4. Metadata, RBAC, Merkle Ledger & pgvector Embeddings
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: idff-postgres
+    environment:
+      POSTGRES_DB: idff_cases
+      POSTGRES_USER: idff_user
+      POSTGRES_PASSWORD: ForensicRelational2026!
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  minio_data:
+  neo4j_data:
+  clickhouse_data:
+  pg_data:

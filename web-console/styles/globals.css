@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0e17;
+  --foreground: #dfe2ef;
+}
+
+@theme {
+  --color-surface-container-lowest: #0a0e17;
+  --color-surface-container-low: #181b25;
+  --color-surface-container: #1c1f29;
+  --color-surface-container-high: #262a34;
+  --color-surface-container-highest: #31353f;
+  --color-surface: #0f131c;
+  --color-on-surface: #dfe2ef;
+  --color-on-surface-variant: #bbc9cd;
+  --color-outline: #859397;
+  --color-outline-variant: #3c494c;
+  --color-primary: #8aebff;
+  --color-primary-container: #22d3ee;
+  --color-on-primary: #00363e;
+  --color-secondary: #45dfa4;
+  --color-secondary-container: #00bd85;
+  --color-on-secondary: #003825;
+  --color-tertiary: #ffd785;
+  --color-tertiary-container: #f2b719;
+  --color-on-tertiary: #402d00;
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+}
+
+body {
+  background-color: #0a0e17;
+  color: #dfe2ef;
+  font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow-x: hidden;
+}
+
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Material Symbols Outlined font-variation defaults */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}

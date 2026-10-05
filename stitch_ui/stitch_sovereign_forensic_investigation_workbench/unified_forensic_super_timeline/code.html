@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=JetBrains+Mono:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-error-container":"#ffdad6","on-surface":"#dfe2ef","tertiary-container":"#f2b719","surface-container-low":"#181b25","on-primary-fixed":"#001f25","on-tertiary-fixed-variant":"#5c4300","secondary-fixed-dim":"#45dfa4","surface-bright":"#353943","surface-tint":"#2fd9f4","background":"#0f131c","on-secondary":"#003825","on-primary":"#00363e","tertiary":"#ffd785","on-secondary-fixed-variant":"#005137","surface-variant":"#31353f","error-container":"#93000a","secondary-container":"#00bd85","secondary":"#45dfa4","tertiary-fixed":"#ffdf9f","on-tertiary-fixed":"#261a00","error":"#ffb4ab","on-tertiary":"#402d00","on-primary-fixed-variant":"#004e5a","primary-container":"#22d3ee","inverse-on-surface":"#2c303a","on-background":"#dfe2ef","surface-container-high":"#262a34","outline":"#859397","inverse-primary":"#006877","surface-container":"#1c1f29","inverse-surface":"#dfe2ef","on-error":"#690005","primary":"#8aebff","primary-fixed-dim":"#2fd9f4","on-secondary-container":"#00452e","on-secondary-fixed":"#002114","secondary-fixed":"#68fcbf","primary-fixed":"#a2eeff","on-surface-variant":"#bbc9cd","surface-container-highest":"#31353f","surface-dim":"#0f131c","outline-variant":"#3c494c","on-primary-container":"#005763","surface-container-lowest":"#0a0e17","surface":"#0f131c","tertiary-fixed-dim":"#f9bd22","on-tertiary-container":"#654a00"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.25rem","space-sm":"0.375rem","margin-desktop":"1.5rem","margin":"0.75rem","gutter-desktop":"1rem","space-xl":"1.75rem","space-md":"0.75rem","space-lg":"1.25rem","gutter":"0.75rem"},"fontFamily":{"label-lg":["JetBrains Mono"],"body-sm":["Geist"],"body-md":["Geist"],"body-lg":["Geist"],"headline-lg":["Geist"],"label-md":["JetBrains Mono"],"headline-xl-mobile":["Geist"],"mono-data-sm":["JetBrains Mono"],"headline-md":["Geist"],"mono-data":["JetBrains Mono"],"headline-xl":["Geist"],"label-sm":["JetBrains Mono"],"headline-sm":["Geist"]},"fontSize":{"label-lg":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.05em","fontWeight":"600"}],"body-sm":["0.75rem",{"lineHeight":"1rem","fontWeight":"400"}],"body-md":["0.875rem",{"lineHeight":"1.25rem","fontWeight":"400"}],"body-lg":["1rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"headline-lg":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.02em","fontWeight":"600"}],"label-md":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.06em","fontWeight":"500"}],"headline-xl-mobile":["1.5rem",{"lineHeight":"2rem","letterSpacing":"-0.02em","fontWeight":"600"}],"mono-data-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.02em","fontWeight":"400"}],"headline-md":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.015em","fontWeight":"500"}],"mono-data":["0.8125rem",{"lineHeight":"1.125rem","letterSpacing":"0em","fontWeight":"400"}],"headline-xl":["2rem",{"lineHeight":"2.5rem","letterSpacing":"-0.025em","fontWeight":"600"}],"label-sm":["0.625rem",{"lineHeight":"0.75rem","letterSpacing":"0.08em","fontWeight":"500"}],"headline-sm":["1.125rem",{"lineHeight":"1.5rem","letterSpacing":"-0.01em","fontWeight":"500"}]}}}};</script></head><body class="bg-surface-container-lowest text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 h-16 z-50 bg-surface-container-low border-b border-outline-variant/30 flex items-center justify-between px-gutter-desktop"><div class="flex items-center gap-space-md"><img alt="IDFF Sovereign Forensics Emblem" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1XIgIfgzh-W44_xrm9iQCr7J_tBQh-Netw8eJwj9bBJu7ShaJmG-1qBl4fxXXd7O_AYsSi0z8uiX3uLlDa_qF6oayMQL4rk9R-5vFNn0p6WMTOOcTLJH0MOgy_1YLnS-H96FxFUp1yPlFg3N3DXv4CiZQVj2uQSXVIfww1LlnWp4ib3zz5y5M2y57RZVa4f3JJxYfp8NB8JRIAUbhpgGx3WXjvzV7-_-3vix8dzoI4-1gR7YLM9R-GJhQ"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary tracking-wider uppercase font-bold">IDFF // SOVEREIGN FORENSICS</span><div class="flex items-center gap-space-sm"><span class="font-label-sm text-label-sm px-space-xs bg-surface-container text-on-surface-variant rounded border border-outline-variant/40 font-mono">CASE: CR-CYBER-2026-001</span><span class="font-label-sm text-label-sm px-space-xs bg-secondary-container/20 text-secondary border border-secondary/40 rounded flex items-center gap-1 font-mono"><span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>SECURE AIR-GAP: OPTICAL DIODE ACTIVE</span></div></div></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-md border-r border-outline-variant/30 pr-space-md"><div class="flex flex-col items-end"><span class="font-label-sm text-label-sm text-on-surface-variant font-mono uppercase">Enclave Link Status</span><span class="font-mono-data-sm text-mono-data-sm text-secondary flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>127.0.0.1:8080 [FASTAPI ENGINE ACTIVE]</span></div><div class="flex flex-col items-end"><span class="font-label-sm text-label-sm text-on-surface-variant font-mono uppercase">Dual Synchronization</span><span class="font-mono-data-sm text-mono-data-sm text-primary font-mono">UTC 08:42:19 | IST 14:12:19</span></div></div><div class="flex items-center gap-space-sm"><div class="flex flex-col items-end mr-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant font-mono">EXAMINER CREDENTIAL</span><span class="font-mono-data-sm text-mono-data-sm text-tertiary font-mono font-semibold">EXP-7049 (CERT-IN L3)</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><aside class="fixed left-0 top-16 bottom-0 w-64 bg-surface-container-low border-r border-outline-variant/30 z-40 flex flex-col justify-between py-space-md"><div class="flex flex-col gap-space-sm px-space-sm"><div class="px-space-sm py-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest font-mono">Operational Modules</span></div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-surface-container-high text-primary border-l-2 border-primary"><a class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="attack-topology-and-copilot" href="#"><span class="material-symbols-outlined text-[18px]">hub</span>Attack Topology & Copilot</a><a class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="evidence-intake-and-hashes" href="#"><span class="material-symbols-outlined text-[18px]">fingerprint</span>Evidence Intake & Hashes</a><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md transition-all bg-surface-container-high text-primary border-l-2 border-primary" data-path="super-timeline-engine" href="#"><span class="material-symbols-outlined text-[18px]">reorder</span>Super-Timeline Engine</a><a class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="hypothesis-studio" href="#"><span class="material-symbols-outlined text-[18px]">science</span>Hypothesis Studio (F8.7)</a><a class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="ai-media-forgery-lab" href="#"><span class="material-symbols-outlined text-[18px]">perm_media</span>AI Media Forgery Lab</a><a class="flex items-center gap-space-sm px-space-sm py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="bsa-sec-63-court-cert" href="#"><span class="material-symbols-outlined text-[18px]">verified</span>BSA Sec 63 Court Cert</a></nav></div><div class="px-space-md py-space-sm border-t border-outline-variant/30 flex flex-col gap-space-xs"><div class="flex items-center justify-between text-on-surface-variant font-mono text-label-sm"><span class="font-label-sm text-label-sm">HW-WRITE-BLOCK:</span><span class="font-label-sm text-label-sm text-secondary font-bold">ENGAGED</span></div><div class="flex items-center justify-between text-on-surface-variant font-mono text-label-sm"><span class="font-label-sm text-label-sm">HASH INTEGRITY:</span><span class="font-label-sm text-label-sm text-primary font-bold">BIT-MATCH</span></div><div class="text-[10px] text-outline font-mono mt-space-xs truncate">SHA256: 9e8a...c341</div></div></aside><div class="pl-64"><main class="relative pt-16 min-h-screen bg-surface-container-lowest w-full px-gutter-desktop"><div class="flex flex-col w-full text-on-surface pb-12 gap-y-4">
+<!-- TOP CONTEXT HUD & SYNCHRONIZATION BAR -->
+<div class="flex flex-wrap items-center justify-between gap-4 p-space-md bg-surface-container-low rounded-lg shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">timeline</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-primary tracking-wide font-semibold">SUPER-TIMELINE ENGINE // CORRELATOR v4.12</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-secondary-container/20 text-secondary uppercase font-mono tracking-wider">SEC-63 BSA VALIDATED</span>
+</div>
+<p class="font-mono-data-sm text-mono-data-sm text-on-surface-variant">Multi-Source Cross-Vector Ingestion • Air-Gap Stream: DUAL-LOCKED • 6,783 Synchronized Micro-Events</p>
+</div>
+</div>
+<!-- Active Window & Calibration -->
+<div class="flex items-center gap-space-lg font-mono">
+<div class="flex flex-col text-right">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Synchronized Window</span>
+<span class="font-mono-data-sm text-mono-data-sm text-on-surface font-semibold">2026-03-29 22:38:00 UTC <span class="text-tertiary">➔</span> 2026-03-30 00:15:00 UTC</span>
+</div>
+<div class="flex flex-col text-right pl-3 border-l border-outline-variant/30">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Clock Offset Drift</span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary font-bold">±0.0004 ms [NTP PTP-L3]</span>
+</div>
+<div class="flex gap-1.5">
+<button class="px-2.5 py-1.5 bg-surface-container hover:bg-surface-container-high rounded text-on-surface hover:text-primary transition-all flex items-center gap-1 font-label-md text-label-md font-mono" id="btn-export-csv">
+<span class="material-symbols-outlined text-[16px]">file_download</span> CSV
+        </button>
+<button class="px-2.5 py-1.5 bg-surface-container hover:bg-surface-container-high rounded text-on-surface hover:text-primary transition-all flex items-center gap-1 font-label-md text-label-md font-mono" id="btn-export-json">
+<span class="material-symbols-outlined text-[16px]">data_object</span> JSON
+        </button>
+<button class="px-2.5 py-1.5 bg-primary text-on-primary font-bold rounded hover:bg-primary-fixed-dim transition-all flex items-center gap-1 font-label-md text-label-md font-mono" id="btn-export-xml">
+<span class="material-symbols-outlined text-[16px]">verified</span> XML-AFFIDAVIT
+        </button>
+</div>
+</div>
+</div>
+<!-- SECTION 1: FILTER & QUERY TOOLBAR + INTERACTIVE SCRUBBER -->
+<div class="flex flex-col gap-3 p-space-md bg-surface-container-low rounded-lg shadow-sm">
+<!-- Row 1: Universal Query Engine Input -->
+<div class="flex flex-wrap lg:flex-nowrap gap-3 items-center">
+<div class="relative flex-1 min-w-[280px]">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-primary">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</div>
+<input class="w-full pl-10 pr-24 py-2 bg-surface-container-lowest text-on-surface font-mono text-mono-data rounded focus:outline-none focus:ring-1 focus:ring-primary shadow-inner" id="super-query-input" placeholder="Filter Actor, Target IP, Process Name, IMSI, UPI VPA, SHA-256 Hash..." type="text" value="imsi:40445* OR proc:powershell.exe OR upi:mule* OR c2_beacon:true"/>
+<div class="absolute inset-y-0 right-0 pr-2 flex items-center gap-1 font-mono">
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant">REGEX ACTIVE</span>
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" title="Clear Query">
+<span class="material-symbols-outlined text-[16px]">backspace</span>
+</button>
+</div>
+</div>
+<!-- Quick Presets -->
+<div class="flex items-center gap-1.5 shrink-0 font-mono">
+<button class="px-2.5 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">bolt</span> C2-Burst
+        </button>
+<button class="px-2.5 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-error">currency_rupee</span> Suspicious Exfil
+        </button>
+<button class="px-2.5 py-1.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">cell_tower</span> SIM Swap Vector
+        </button>
+</div>
+</div>
+<!-- Row 2: Source Layer Toggles -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-outline-variant/20">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-sm text-label-sm text-outline uppercase font-mono mr-1">Tensors:</span>
+<!-- PCAP Filter Toggle -->
+<button class="timeline-filter-btn flex items-center gap-2 px-2.5 py-1 rounded bg-blue-950/60 text-primary-fixed border-l-2 border-primary transition-all font-mono" data-filter="NETWORK_PCAP">
+<span class="w-2 h-2 rounded-full bg-primary-fixed animate-pulse"></span>
+<span class="font-label-sm text-label-sm font-bold">[NETWORK_PCAP]</span>
+<span class="font-mono-data-sm text-mono-data-sm px-1.5 py-0.2 rounded bg-surface-container-lowest text-primary">1,420 evts</span>
+</button>
+<!-- EVTX Filter Toggle -->
+<button class="timeline-filter-btn flex items-center gap-2 px-2.5 py-1 rounded bg-cyan-950/60 text-surface-tint border-l-2 border-surface-tint transition-all font-mono" data-filter="WINDOWS_EVTX">
+<span class="w-2 h-2 rounded-full bg-surface-tint"></span>
+<span class="font-label-sm text-label-sm font-bold">[WINDOWS_EVTX]</span>
+<span class="font-mono-data-sm text-mono-data-sm px-1.5 py-0.2 rounded bg-surface-container-lowest text-surface-tint">3,892 evts</span>
+</button>
+<!-- FINANCIAL Filter Toggle -->
+<button class="timeline-filter-btn flex items-center gap-2 px-2.5 py-1 rounded bg-emerald-950/60 text-secondary border-l-2 border-secondary transition-all font-mono" data-filter="FINANCIAL_UPI">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm font-bold">[FINANCIAL_UPI]</span>
+<span class="font-mono-data-sm text-mono-data-sm px-1.5 py-0.2 rounded bg-surface-container-lowest text-secondary">142 txns</span>
+</button>
+<!-- TELECOM Filter Toggle -->
+<button class="timeline-filter-btn flex items-center gap-2 px-2.5 py-1 rounded bg-amber-950/60 text-tertiary border-l-2 border-tertiary transition-all font-mono" data-filter="TELECOM_CDR">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-label-sm text-label-sm font-bold">[TELECOM_CDR]</span>
+<span class="font-mono-data-sm text-mono-data-sm px-1.5 py-0.2 rounded bg-surface-container-lowest text-tertiary">810 cdr</span>
+</button>
+<!-- LINUX Filter Toggle -->
+<button class="timeline-filter-btn flex items-center gap-2 px-2.5 py-1 rounded bg-purple-950/60 text-purple-300 border-l-2 border-purple-400 transition-all font-mono" data-filter="LINUX_AUTH">
+<span class="w-2 h-2 rounded-full bg-purple-400"></span>
+<span class="font-label-sm text-label-sm font-bold">[LINUX_AUTH]</span>
+<span class="font-mono-data-sm text-mono-data-sm px-1.5 py-0.2 rounded bg-surface-container-lowest text-purple-300">519 auth</span>
+</button>
+</div>
+<div class="flex items-center gap-2 font-mono text-label-sm">
+<span class="text-on-surface-variant">Time Base:</span>
+<span class="px-2 py-0.5 rounded bg-primary/20 text-primary font-bold">IST (UTC+05:30)</span>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant hover:text-on-surface">Switch UTC</button>
+</div>
+</div>
+<!-- Row 3: Density Histogram Scrubber & Range Slider -->
+<div class="relative pt-2 pb-1 bg-surface-container-lowest/80 rounded px-3">
+<div class="flex justify-between items-center text-label-sm font-mono text-outline mb-1">
+<span>04:10:00 IST (T-6m)</span>
+<span class="text-tertiary font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">warning</span> ANOMALOUS CONCURRENCY BURST DETECTED (04:11:40 - 04:15:30 IST)
+        </span>
+<span>04:16:00 IST (T+0m)</span>
+</div>
+<!-- Histogram Visualization SVG -->
+<div class="w-full h-12 relative flex items-end">
+<svg class="w-full h-full text-surface-tint overflow-visible" preserveaspectratio="none" viewbox="0 0 1000 50">
+<defs>
+<lineargradient id="histGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#22d3ee" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#22d3ee" stop-opacity="0.05"></stop>
+</lineargradient>
+<lineargradient id="alertGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#ffd785" stop-opacity="0.9"></stop>
+<stop offset="100%" stop-color="#ffb4ab" stop-opacity="0.1"></stop>
+</lineargradient>
+</defs>
+<!-- Base traffic bars -->
+<rect fill="currentColor" height="8" opacity="0.4" width="12" x="10" y="42"></rect>
+<rect fill="currentColor" height="10" opacity="0.4" width="12" x="35" y="40"></rect>
+<rect fill="currentColor" height="6" opacity="0.4" width="12" x="60" y="44"></rect>
+<rect fill="currentColor" height="12" opacity="0.4" width="12" x="85" y="38"></rect>
+<rect fill="currentColor" height="9" opacity="0.4" width="12" x="110" y="41"></rect>
+<rect fill="currentColor" height="11" opacity="0.4" width="12" x="140" y="39"></rect>
+<!-- Event 1 Spike (CDR + Cell Tower) -->
+<rect fill="#ffd785" height="28" opacity="0.85" width="18" x="240" y="22"></rect>
+<rect fill="#ffd785" height="24" opacity="0.6" width="14" x="262" y="26"></rect>
+<!-- Event 2 Spike (PowerShell Execution) -->
+<rect fill="#2fd9f4" height="36" opacity="0.9" width="18" x="340" y="14"></rect>
+<!-- Event 3 Spike (Lokibot C2 TLS Handshake) -->
+<rect fill="#8aebff" height="42" opacity="0.95" width="22" x="420" y="8"></rect>
+<rect fill="#8aebff" height="32" opacity="0.7" width="16" x="446" y="18"></rect>
+<!-- Event 4 Spike (UPI Escalation) -->
+<rect fill="#45dfa4" height="46" opacity="0.95" width="24" x="620" y="4"></rect>
+<!-- Event 5 Spike (Linux SSH Burst) -->
+<rect fill="#ffb4ab" height="48" opacity="0.95" width="28" x="810" y="2"></rect>
+<rect fill="#d8b4fe" height="34" opacity="0.8" width="18" x="842" y="16"></rect>
+<!-- Baseline path overlay -->
+<path d="M0,45 Q 150,42 240,24 T 345,15 T 430,9 T 530,38 T 630,5 T 720,40 T 820,3 L 1000,44" fill="none" opacity="0.6" stroke="#22d3ee" stroke-dasharray="3 3" stroke-width="1.5"></path>
+</svg>
+<!-- Scrubber Region Highlight -->
+<div class="absolute inset-y-0 left-[22%] right-[15%] bg-primary/10 border-x-2 border-primary/60 pointer-events-none flex justify-between">
+<span class="w-1.5 h-full bg-primary block shadow-sm"></span>
+<span class="w-1.5 h-full bg-primary block shadow-sm"></span>
+</div>
+</div>
+<!-- Scrubber Track & Markers -->
+<div class="flex justify-between items-center pt-1 font-mono text-mono-data-sm text-outline">
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> 04:11:42 CDR</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 04:12:09 EVTX 4688</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span> 04:12:25 TLS 1.3 C2</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> 04:14:02 UPI ₹24.5L</span>
+<span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-error"></span> 04:15:11 SSH BRUTE</span>
+</div>
+</div>
+</div>
+<!-- SECTION 2 & 3: MAIN DUAL-PANE INVESTIGATION DESK (CHRONO FEED + DETAIL FLYOUT) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md w-full items-start">
+<!-- LEFT & CENTER: CHRONOLOGICAL MULTI-SOURCE SUPER-FEED (8 COLUMNS) -->
+<div class="xl:col-span-8 flex flex-col gap-3">
+<!-- Feed Meta Header -->
+<div class="flex items-center justify-between px-space-md py-2 bg-surface-container-low rounded">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-secondary">stream</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium">Chronological Micro-Event Stream</span>
+<span class="font-mono-data-sm text-mono-data-sm px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-mono">Showing 5 of 5 Critical Anchors</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 font-mono">
+<span class="material-symbols-outlined text-[16px]">sort</span> CORRELATION CONFIDENCE (DESC)
+          </button>
+<button class="p-1 text-on-surface-variant hover:text-on-surface" title="Toggle Compact View">
+<span class="material-symbols-outlined text-[18px]">density_medium</span>
+</button>
+</div>
+</div>
+<!-- EVENT 1: TELECOM CDR -->
+<div class="event-card group relative p-space-md bg-surface-container-low hover:bg-surface-container transition-all rounded border-l-4 border-tertiary cursor-pointer shadow-sm" data-event-id="EVT-01">
+<div class="flex flex-col gap-2">
+<!-- Top Row: Timestamps + Pill Badges -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-mono-data text-mono-data font-bold text-tertiary tracking-wide bg-tertiary/10 px-2 py-0.5 rounded">04:11:42 IST</span>
+<span class="font-mono-data-sm text-mono-data-sm text-outline">22:41:42 UTC</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-amber-950/70 text-tertiary font-mono font-bold">[TELECOM_CDR]</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-mono">CELL TOWER HANDOFF</span>
+</div>
+<div class="flex items-center gap-2 font-mono">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">format_image_left</span> BSA §63 VERIFIED
+              </span>
+<span class="font-mono-data-sm text-mono-data-sm text-outline">EXHIBIT #TEL-0492</span>
+</div>
+</div>
+<!-- Event Body Content -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-1">
+<div class="md:col-span-8 flex flex-col gap-1">
+<div class="font-body-md text-body-md text-on-surface">
+                MSISDN <span class="font-mono text-tertiary font-bold bg-surface-container-lowest px-1 rounded">+91-98710-XXXXX</span> connected to Cell Tower ID <span class="font-mono text-primary font-bold">DEL-NDLS-0492</span> near Connaught Place Outer Circle.
+              </div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex flex-wrap gap-x-4 gap-y-1">
+<span>Call Duration: <strong class="text-on-surface font-mono">42 seconds</strong></span>
+<span>Terminating Party: <strong class="text-on-surface font-mono">+91-94112-XXXXX</strong></span>
+<span>Azimuth: <strong class="text-on-surface font-mono">120° (Sector 2)</strong></span>
+<span>IMEI/IMSI: <strong class="text-on-surface font-mono">86420104... / 40445...</strong></span>
+</div>
+</div>
+<!-- Mini Map / Geo Anchor Preview -->
+<div class="md:col-span-4 flex flex-col justify-between p-2 rounded bg-surface-container-lowest font-mono">
+<div class="flex items-center justify-between text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-tertiary">location_on</span> GEO LATCH</span>
+<span class="text-secondary font-bold">ACCURACY: 45m</span>
+</div>
+<div class="font-mono-data-sm text-mono-data-sm text-primary truncate pt-1">Lat: 28.6139° N, Lon: 77.2090° E</div>
+<div class="text-[10px] text-outline truncate">BTS ID: DL-NDLS-T04 // NEW DELHI GPO</div>
+</div>
+</div>
+<!-- Bottom Footer Integrity & Trigger Button -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20 font-mono text-label-sm">
+<div class="flex items-center gap-3 text-outline">
+<span>SHA-256: <code class="text-on-surface-variant">3a19b2f4...08d4e</code></span>
+<span class="text-secondary">CORRELATION: HIGH (94.2%)</span>
+</div>
+<button class="text-primary hover:text-primary-fixed flex items-center gap-1">
+<span>Inspect Payload</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- EVENT 2: WINDOWS EVTX (EXECUTION) -->
+<div class="event-card group relative p-space-md bg-surface-container-low hover:bg-surface-container transition-all rounded border-l-4 border-surface-tint cursor-pointer shadow-sm" data-event-id="EVT-02">
+<div class="flex flex-col gap-2">
+<!-- Header -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-mono-data text-mono-data font-bold text-surface-tint tracking-wide bg-surface-tint/10 px-2 py-0.5 rounded">04:12:09 IST</span>
+<span class="font-mono-data-sm text-mono-data-sm text-outline">22:42:09 UTC</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-cyan-950/70 text-surface-tint font-mono font-bold">[WINDOWS_EVTX]</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-error/20 text-error font-mono font-bold">MITRE T1059.001</span>
+</div>
+<div class="flex items-center gap-2 font-mono">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified_user</span> HW-BIT-MATCH
+              </span>
+<span class="font-mono-data-sm text-mono-data-sm text-outline">HOST: DC01-SEC-CORE</span>
+</div>
+</div>
+<!-- Body -->
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="font-body-md text-body-md text-on-surface">
+<strong class="text-primary">Event ID 4688:</strong> Process Creation - <code class="text-secondary font-mono bg-surface-container-lowest px-1.5 py-0.5 rounded">powershell.exe</code> spawned with base64 encoded execution argument by <code class="text-tertiary font-mono">NT AUTHORITY\SYSTEM</code> via Windows Task Scheduler.
+            </div>
+<div class="p-2 rounded bg-surface-container-lowest font-mono text-mono-data-sm text-on-surface-variant overflow-x-auto flex flex-col gap-1">
+<div class="text-outline text-[11px]">// Extracted CommandLine Command:</div>
+<div class="text-primary truncate">powershell.exe -NoP -NonI -W Hidden -Enc SUVYKE5ldy1PYmplY3QgTmV0LldlYkNsaWVudCkuRG93bmxvYWRTdHJpbmcoJ2h0dHA6Ly8xODUuMjIwLjEwMS40NC9wYXknKQ==</div>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex flex-wrap gap-x-4 gap-y-1">
+<span>Process ID: <strong class="text-on-surface font-mono">4192</strong></span>
+<span>Parent Process: <strong class="text-on-surface font-mono">svchost.exe (PID 912)</strong></span>
+<span>Integrity Level: <strong class="text-error font-mono font-bold">High/System</strong></span>
+<span>Log Source: <strong class="text-on-surface font-mono">Microsoft-Windows-Security-Auditing</strong></span>
+</div>
+</div>
+<!-- Footer -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20 font-mono text-label-sm">
+<div class="flex items-center gap-3 text-outline">
+<span>PE-HASH: <code class="text-on-surface-variant">e3b0c44298fc1c149afbf4c8996fb924...</code></span>
+<span class="text-primary">PARENT TOKEN: SYSTEM</span>
+</div>
+<button class="text-primary hover:text-primary-fixed flex items-center gap-1">
+<span>Inspect Payload</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- EVENT 3: NETWORK PCAP (C2 OUTBOUND) -->
+<div class="event-card active-card group relative p-space-md bg-surface-container hover:bg-surface-container-high transition-all rounded border-l-4 border-primary cursor-pointer shadow-md ring-1 ring-primary/40" data-event-id="EVT-03">
+<div class="flex flex-col gap-2">
+<!-- Header -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-mono-data text-mono-data font-bold text-primary tracking-wide bg-primary/10 px-2 py-0.5 rounded">04:12:25 IST</span>
+<span class="font-mono-data-sm text-mono-data-sm text-outline">22:42:25 UTC</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-blue-950/80 text-primary-fixed font-mono font-bold">[NETWORK_PCAP]</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-mono font-bold">MALWARE C2 DETECTED</span>
+</div>
+<div class="flex items-center gap-2 font-mono">
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">wifi_tethering</span> TAP_SENSOR_01 (AIR-GAP MIRROR)
+              </span>
+</div>
+</div>
+<!-- Body -->
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="font-body-md text-body-md text-on-surface">
+              Outbound <strong class="text-primary">TLS 1.3 Handshake (Client Hello)</strong> to destination <code class="text-error font-mono font-bold bg-surface-container-lowest px-1.5 py-0.5 rounded">185.220.101.44:443</code>. Matched signature: <span class="text-tertiary font-bold">Lokibot / AgentTesla Stealer Stage-2 C2</span>.
+            </div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2 p-2 rounded bg-surface-container-lowest font-mono text-mono-data-sm">
+<div>
+<div class="text-outline text-[11px]">JA3 SSL Fingerprint:</div>
+<div class="text-secondary truncate">e7d705a3286e19ea42f587b344ee6865</div>
+</div>
+<div>
+<div class="text-outline text-[11px]">Server Name Indication (SNI):</div>
+<div class="text-primary truncate">cdn-telemetry-cache.internal-sync.org</div>
+</div>
+<div>
+<div class="text-outline text-[11px]">Beacon Periodicity / Jitter:</div>
+<div class="text-on-surface">5.20s interval (Jitter ±8.1%)</div>
+</div>
+<div>
+<div class="text-outline text-[11px]">Flow Payload Bytes:</div>
+<div class="text-on-surface">Up: 14.2 KB / Down: 489.1 KB</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20 font-mono text-label-sm">
+<div class="flex items-center gap-3 text-outline">
+<span>PCAP FRAME: <code class="text-on-surface-variant">#98,412 (pcap_v4)</code></span>
+<span class="text-tertiary">CONFIRMATION: IOC HIT CERT-IN FEED</span>
+</div>
+<span class="text-primary font-bold flex items-center gap-1">
+<span>ACTIVE INSPECTOR FOCUS</span> <span class="material-symbols-outlined text-[14px]">push_pin</span>
+</span>
+</div>
+</div>
+</div>
+<!-- EVENT 4: FINANCIAL UPI DEBIT -->
+<div class="event-card group relative p-space-md bg-surface-container-low hover:bg-surface-container transition-all rounded border-l-4 border-secondary cursor-pointer shadow-sm" data-event-id="EVT-04">
+<div class="flex flex-col gap-2">
+<!-- Header -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-mono-data text-mono-data font-bold text-secondary tracking-wide bg-secondary/10 px-2 py-0.5 rounded">04:14:02 IST</span>
+<span class="font-mono-data-sm text-mono-data-sm text-outline">22:44:02 UTC</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-emerald-950/70 text-secondary font-mono font-bold">[FINANCIAL_UPI]</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-mono font-bold">FRAUD ALERT: ANOMALOUS BENEFICIARY</span>
+</div>
+<div class="flex items-center gap-2 font-mono">
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">account_balance</span> NPCI IMPS GATEWAY
+              </span>
+</div>
+</div>
+<!-- Body -->
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="font-body-md text-body-md text-on-surface">
+              Unauthorized high-value settlement: <strong class="text-secondary font-mono text-headline-sm">₹24,50,000.00</strong> debited from <code class="text-on-surface font-mono">Corporate Escrow #908122</code> to VPA Handle <code class="text-tertiary font-mono font-bold bg-surface-container-lowest px-1.5 py-0.5 rounded">mule9810@okaxis</code>.
+            </div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-2 p-2 rounded bg-surface-container-lowest font-mono text-mono-data-sm">
+<div>
+<span class="text-outline text-[11px] block">RRN Tracking ID:</span>
+<span class="text-primary font-bold">412093810291</span>
+</div>
+<div>
+<span class="text-outline text-[11px] block">Geofence Compliance:</span>
+<span class="text-error font-bold flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-error"></span> MISMATCH (MUMBAI IP vs DL BTS)</span>
+</div>
+<div>
+<span class="text-outline text-[11px] block">MFA Challenge:</span>
+<span class="text-tertiary font-bold">Bypassed (Session Hijack)</span>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20 font-mono text-label-sm">
+<div class="flex items-center gap-3 text-outline">
+<span>BENEFICIARY IFSC: <code class="text-on-surface-variant">UTIB0001092</code></span>
+<span class="text-error">CRITICAL CASE EVIDENCE EXHIBIT</span>
+</div>
+<button class="text-primary hover:text-primary-fixed flex items-center gap-1">
+<span>Inspect Payload</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- EVENT 5: LINUX AUTH SSH BURST -->
+<div class="event-card group relative p-space-md bg-surface-container-low hover:bg-surface-container transition-all rounded border-l-4 border-purple-400 cursor-pointer shadow-sm" data-event-id="EVT-05">
+<div class="flex flex-col gap-2">
+<!-- Header -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="font-mono-data text-mono-data font-bold text-purple-300 tracking-wide bg-purple-950/40 px-2 py-0.5 rounded">04:15:11 IST</span>
+<span class="font-mono-data-sm text-mono-data-sm text-outline">22:45:11 UTC</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-purple-950/70 text-purple-300 font-mono font-bold">[LINUX_AUTH]</span>
+<span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-error/20 text-error font-mono font-bold">LATERAL BRUTE BURST</span>
+</div>
+<div class="flex items-center gap-2 font-mono">
+<span class="font-label-sm text-label-sm text-outline">HOST: LINUX-DB-CORE01</span>
+</div>
+</div>
+<!-- Body -->
+<div class="flex flex-col gap-1.5 pt-1">
+<div class="font-body-md text-body-md text-on-surface">
+              High-frequency SSH credential stuffing attack: <strong class="text-error font-mono">48 failed authentication attempts</strong> in 3.12 seconds targeting account <code class="text-primary font-mono">root</code> originated from internal pivot workstation <code class="text-tertiary font-mono">192.168.1.104</code>.
+            </div>
+<div class="p-2 rounded bg-surface-container-lowest font-mono text-mono-data-sm text-on-surface-variant flex flex-col gap-1">
+<div class="text-outline text-[11px]">// Syslog /var/log/auth.log audit trail:</div>
+<div class="text-purple-300 font-mono text-mono-data-sm truncate">sshd[31201]: Failed password for invalid user root from 192.168.1.104 port 54122 ssh2 (Repeat 47x in 3s)</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/20 font-mono text-label-sm">
+<div class="flex items-center gap-3 text-outline">
+<span>SUBSYSTEM: <code class="text-on-surface-variant">OpenSSH_8.9p1 Ubuntu</code></span>
+<span class="text-error font-bold">PIVOT CONFIRMED</span>
+</div>
+<button class="text-primary hover:text-primary-fixed flex items-center gap-1">
+<span>Inspect Payload</span> <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT: DETAIL FLYOUT / PIN-TO-CORROBORATION FORENSIC INSPECTOR (4 COLUMNS) -->
+<div class="xl:col-span-4 flex flex-col gap-3 sticky top-20">
+<!-- Panel Header -->
+<div class="p-space-md bg-surface-container-low rounded-lg shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-primary">biotech</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Forensic Inspector</span>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-primary/20 text-primary font-mono font-bold">EVENT #03 ACTIVE</span>
+</div>
+<!-- Quick Pin / Corroboration Action -->
+<button class="w-full py-2.5 px-3 bg-primary hover:bg-primary-fixed-dim text-on-primary font-mono font-bold rounded flex items-center justify-center gap-2 shadow-sm transition-all" id="btn-pin-claim">
+<span class="material-symbols-outlined text-[18px]">bookmark_add</span>
+<span>PIN TO HYPOTHESIS CLAIM (F8.7)</span>
+</button>
+<p class="font-mono-data-sm text-mono-data-sm text-outline text-center">Binds this network payload as Exhibit 03 in statutory court dossier.</p>
+</div>
+<!-- Exhibit Integrity Badge -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col gap-2 font-mono shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Chain of Custody Verifier</span>
+<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-[14px]">verified</span> HASH-LOCKED
+          </span>
+</div>
+<div class="p-2 rounded bg-surface-container-lowest flex flex-col gap-1">
+<div class="text-[10px] text-outline">SHA256 (BIT-EXACT RAW PCAP FRAME):</div>
+<div class="font-mono-data-sm text-mono-data-sm text-secondary font-bold break-all select-all">
+            4f8a9e701bc93411a7de22019941aebc8821034f71a0029b31d4e0059c01ab88
+          </div>
+</div>
+<div class="grid grid-cols-2 gap-2 text-[11px] pt-1 text-on-surface-variant">
+<div>Ingest Sensor: <span class="text-on-surface">Optical Tap L3</span></div>
+<div>Examiner: <span class="text-tertiary">EXP-7049</span></div>
+<div>Statutory Rule: <span class="text-on-surface">BSA Sec 63(4)</span></div>
+<div>Air-Gap Token: <span class="text-secondary font-bold">HSM-YUBI-091</span></div>
+</div>
+</div>
+<!-- Raw Hex Dump Inspector Snippet -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col gap-2 shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline font-mono uppercase tracking-wider">Raw Network Hex Dump</span>
+<span class="font-mono-data-sm text-mono-data-sm text-primary font-mono">Frame 98,412 (128 Bytes)</span>
+</div>
+<div class="p-2.5 bg-surface-container-lowest rounded font-mono text-[11px] leading-tight text-on-surface-variant overflow-x-auto select-all">
+<div class="text-outline border-b border-outline-variant/20 pb-1 mb-1">OFFSET  00 01 02 03 04 05 06 07  08 09 0A 0B 0C 0D 0E 0F  ASCII</div>
+<div class="hover:text-primary"><span class="text-outline">000000</span>  16 03 01 00 c8 01 00 00  c4 03 03 b2 19 8a 4f 90  ......Ä.........</div>
+<div class="hover:text-primary"><span class="text-outline">000010</span>  28 a1 10 f4 89 e2 18 c0  92 01 44 8a c9 e7 d7 05  (.ô.â.À..D.Éç×.</div>
+<div class="hover:text-primary text-tertiary"><span class="text-outline">000020</span>  a3 28 6e 19 ea 42 f5 87  b3 44 ee 68 65 00 20 13  £(n.êBõ..Dîhe. .</div>
+<div class="hover:text-primary"><span class="text-outline">000030</span>  01 13 02 13 03 c0 2b c0  2f 00 9e 00 9c 00 67 00  .....À+À/....g.</div>
+<div class="hover:text-primary text-secondary"><span class="text-outline">000040</span>  63 00 9f 00 6b 00 39 00  23 00 00 00 17 00 00 ff  c...k.9.#......ÿ</div>
+<div class="hover:text-primary"><span class="text-outline">000050</span>  01 00 01 00 00 0a 00 08  00 06 00 1d 00 17 00 18  ................</div>
+</div>
+</div>
+<!-- Normalized Forensic JSON Sub-Tree -->
+<div class="p-space-md bg-surface-container-low rounded-lg flex flex-col gap-2 shadow-sm font-mono">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Normalized JSON Schema</span>
+<button class="font-label-sm text-label-sm text-primary hover:text-primary-fixed flex items-center gap-1" id="btn-copy-json">
+<span class="material-symbols-outlined text-[14px]">content_copy</span> COPY
+          </button>
+</div>
+<pre class="p-2.5 bg-surface-container-lowest rounded text-[11px] text-on-surface overflow-x-auto leading-relaxed">{
+  <span class="text-outline">"event_id":</span> <span class="text-primary">"EVT-03"</span>,
+  <span class="text-outline">"proto":</span> <span class="text-secondary">"TLSv1.3"</span>,
+  <span class="text-outline">"layer":</span> <span class="text-tertiary">"NETWORK_PCAP"</span>,
+  <span class="text-outline">"src_ip":</span> <span class="text-on-surface">"192.168.1.104"</span>,
+  <span class="text-outline">"src_port":</span> 49201,
+  <span class="text-outline">"dst_ip":</span> <span class="text-error">"185.220.101.44"</span>,
+  <span class="text-outline">"dst_port":</span> 443,
+  <span class="text-outline">"ja3":</span> <span class="text-secondary">"e7d705a3286e19ea42f587b344ee6865"</span>,
+  <span class="text-outline">"c2_family":</span> <span class="text-tertiary">"Lokibot"</span>,
+  <span class="text-outline">"bsa_63_evidence_lock":</span> <span class="text-secondary">true</span>
+}</pre>
+</div>
+<!-- Court Affidavit Readiness Status Card -->
+<div class="p-space-md bg-surface-container-high rounded-lg flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[24px] text-secondary">gavel</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Affidavit Readiness</span>
+<span class="font-mono-data-sm text-mono-data-sm text-secondary">Ready for Digital Signature</span>
+</div>
+</div>
+<button class="px-3 py-1.5 rounded bg-secondary text-on-secondary font-mono font-bold text-label-md hover:bg-secondary-fixed transition-all flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">draw</span> SIGN
+        </button>
+</div>
+</div>
+</div>
+<!-- INTERACTIVE TOAST NOTIFICATION CONTAINER (TRIGGERED VIA SCRIPT) -->
+<div class="fixed bottom-6 right-6 hidden z-50 p-space-md bg-surface-container-high border-l-4 border-primary rounded shadow-xl font-mono text-label-md text-on-surface transition-all" id="toast-notification">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]" id="toast-icon">check_circle</span>
+<span id="toast-text">Payload copied to clipboard.</span>
+</div>
+</div>
+</div>
+<!-- EMBEDDED ENGINE LOGIC -->
+<script>
+  (function initSuperTimelineEngine() {
+    const filterButtons = document.querySelectorAll('.timeline-filter-btn');
+    const eventCards = document.querySelectorAll('.event-card');
+    const toast = document.getElementById('toast-notification');
+    const toastText = document.getElementById('toast-text');
+    const pinBtn = document.getElementById('btn-pin-claim');
+    const copyJsonBtn = document.getElementById('btn-copy-json');
+
+    function showToast(msg, isSuccess = true) {
+      if (!toast) return;
+      toastText.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    // Toggle layer filtering
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filterType = btn.getAttribute('data-filter');
+        btn.classList.toggle('opacity-40');
+        showToast('Filter adjusted: ' + filterType);
+      });
+    });
+
+    // Select active card for forensic inspector focus
+    eventCards.forEach(card => {
+      card.addEventListener('click', () => {
+        eventCards.forEach(c => {
+          c.classList.remove('active-card', 'ring-1', 'ring-primary/40', 'bg-surface-container');
+          c.classList.add('bg-surface-container-low');
+        });
+        card.classList.add('active-card', 'ring-1', 'ring-primary/40', 'bg-surface-container');
+        card.classList.remove('bg-surface-container-low');
+        
+        const evtId = card.getAttribute('data-event-id');
+        showToast('Inspector calibrated to event: ' + evtId);
+      });
+    });
+
+    // Pin to Hypothesis claim
+    if (pinBtn) {
+      pinBtn.addEventListener('click', () => {
+        pinBtn.classList.remove('bg-primary');
+        pinBtn.classList.add('bg-secondary', 'text-on-secondary');
+        pinBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">verified</span> PINNED TO HYPOTHESIS CLAIM F8.7';
+        showToast('Successfully linked Exhibit EVT-03 to Hypothesis Claim #F8.7');
+        setTimeout(() => {
+          pinBtn.classList.add('bg-primary');
+          pinBtn.classList.remove('bg-secondary', 'text-on-secondary');
+          pinBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">bookmark_add</span> <span>PIN TO HYPOTHESIS CLAIM (F8.7)</span>';
+        }, 3200);
+      });
+    }
+
+    // Copy JSON schema
+    if (copyJsonBtn) {
+      copyJsonBtn.addEventListener('click', () => {
+        showToast('Normalized JSON Copied for Court Docket Verification');
+      });
+    }
+
+    // Export buttons
+    const exportCsv = document.getElementById('btn-export-csv');
+    const exportJson = document.getElementById('btn-export-json');
+    const exportXml = document.getElementById('btn-export-xml');
+
+    if (exportCsv) exportCsv.addEventListener('click', () => showToast('Generating CSV Stream (6,783 Micro-Events)...'));
+    if (exportJson) exportJson.addEventListener('click', () => showToast('Compiling Super-Timeline JSON Corpus...'));
+    if (exportXml) exportXml.addEventListener('click', () => showToast('Generating BSA §63 Cryptographic Court XML...'));
+  })();
+</script></main></div></body></html>

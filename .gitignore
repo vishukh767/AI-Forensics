@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Node.js / Next.js
+web-console/node_modules/
+web-console/.next/
+web-console/out/
+web-console/build/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker & Database runtime storage volumes
+docker/data/
+neo4j_data/
+clickhouse_data/
+pg_data/
+minio_data/
+
+# Forensic temporary exhibits & raw test images (Keep directory, ignore huge binaries)
+temp_vault/*.raw
+temp_vault/*.dd
+temp_vault/*.E01
+temp_vault/*.img
+temp_vault/*.iso
+temp_vault/*.tmp_resaved.jpg
+!temp_vault/.gitkeep
+
+# OS generated files
+.DS_Store
+Thumbs.db
