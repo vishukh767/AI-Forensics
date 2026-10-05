@@ -12,10 +12,12 @@ import HypothesisStudioWorkspace from '@/components/HypothesisStudioWorkspace';
 import MediaLab from '@/components/MediaLab';
 
 import ForensicHeroBanner from '@/components/ForensicHeroBanner';
+import GuidedDemoBar from '@/components/GuidedDemoBar';
 
 export default function Dashboard() {
   const [caseId] = useState('CR-CYBER-2026-001');
   const [isBooting, setIsBooting] = useState(true);
+  const [isDemoMode, setIsDemoMode] = useState(false);
   const [activeTab, setActiveTab] = useState<TabType>('overview');
   const [graphData, setGraphData] = useState<CytoscapeGraph | null>(null);
 
@@ -66,7 +68,13 @@ export default function Dashboard() {
         <Head>
           <title>IDFF Sovereign Forensics - Authenticating</title>
         </Head>
-        <ForensicLoader caseId={caseId} onComplete={() => setIsBooting(false)} />
+        <ForensicLoader
+          caseId={caseId}
+          onComplete={(demoRequested: boolean) => {
+            setIsDemoMode(demoRequested);
+            setIsBooting(false);
+          }}
+        />
       </>
     );
   }
@@ -86,6 +94,15 @@ export default function Dashboard() {
       {/* Main Content Area (offset by header h-16 and sidebar w-64) */}
       <div className="pl-64 pt-16 min-h-screen">
         <main className="p-6 max-w-[1720px] mx-auto w-full">
+          {/* Guided 4-Step Judge Demo Bar - ONLY Rendered when Demo is clicked on login */}
+          {isDemoMode && (
+            <GuidedDemoBar
+              activeTab={activeTab}
+              onNavigate={(tab) => setActiveTab(tab)}
+              onExitDemo={() => setIsDemoMode(false)}
+            />
+          )}
+
           {/* Universal Above-The-Fold Explanatory Value Banner */}
           <ForensicHeroBanner caseId={caseId} onNavigate={(tab) => setActiveTab(tab)} />
 

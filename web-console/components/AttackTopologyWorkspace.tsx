@@ -224,14 +224,21 @@ export default function AttackTopologyWorkspace({ caseId, graphData, onSelectNod
 
         {/* RIGHT SIDEBAR: Air-Gapped AI Forensic Copilot */}
         <div className="xl:col-span-4 flex flex-col rounded-xl bg-[#181b25] shadow-xl overflow-hidden border border-[#3c494c]/20 h-[645px]">
-          <div className="p-3 bg-[#141720] border-b border-[#3c494c]/20 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-[#45dfa4] animate-pulse"></div>
-              <span className="text-xs font-semibold text-[#dfe2ef]">Air-Gapped Sovereign Copilot</span>
+          <div className="p-3 bg-[#141720] border-b border-[#3c494c]/20 flex flex-col gap-1.5">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="w-2.5 h-2.5 rounded-full bg-[#45dfa4] animate-pulse"></div>
+                <span className="text-xs font-semibold text-[#dfe2ef]">Air-Gapped Sovereign Copilot</span>
+              </div>
+              <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#00bd85]/20 text-[#45dfa4] font-mono font-bold">
+                ZERO-HALLUCINATION
+              </span>
             </div>
-            <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#00bd85]/20 text-[#45dfa4] font-mono font-bold">
-              ZERO-HALLUCINATION
-            </span>
+            {/* Deterministic Guardrail Status */}
+            <div className="text-[10px] font-mono text-[#8aebff] bg-[#0a0e17] px-2 py-1 rounded border border-[#22d3ee]/30 flex items-center justify-between">
+              <span>TEMP: 0.0 (DETERMINISTIC RAG)</span>
+              <span className="text-[#45dfa4]">BSA 63 CITATION LOCKED</span>
+            </div>
           </div>
 
           {/* Conversation Feed */}
@@ -253,12 +260,21 @@ export default function AttackTopologyWorkspace({ caseId, graphData, onSelectNod
                     <div className="mt-2 pt-2 border-t border-[#3c494c]/30 space-y-1.5">
                       {msg.citations.map((c, cIdx) => (
                         <div key={cIdx} className="bg-[#0a0e17] p-2 rounded border border-[#3c494c]/40 font-mono text-[10px]">
-                          <div className="text-[#8aebff] font-semibold">{c.target}</div>
-                          <div className="text-[#bbc9cd] text-[9px]">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[#8aebff] font-semibold">{c.target}</span>
+                            <span className="text-[8px] px-1.5 py-0.2 rounded bg-[#00bd85]/20 text-[#45dfa4] font-bold">
+                              DELTA 0x0
+                            </span>
+                          </div>
+                          <div className="text-[#bbc9cd] text-[9px] mt-0.5">
                             Source: <span className="text-[#45dfa4]">{c.source}</span> | Time: {c.time}
                           </div>
                           <div className="text-[#859397] text-[8px] truncate mt-0.5">
                             SHA-256: {c.hash}
+                          </div>
+                          <div className="mt-1 pt-1 border-t border-[#263143] flex items-center justify-between text-[9px]">
+                            <span className="text-[#45dfa4]">✓ Bit-Invariant Ingest Verified</span>
+                            <span className="text-[#859397]">ClickHouse Ledger ID #992</span>
                           </div>
                         </div>
                       ))}

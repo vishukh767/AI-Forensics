@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { ShieldCheck, Cpu, Terminal, CheckCircle2, Lock, ArrowRight, KeyRound } from 'lucide-react';
 
 interface Props {
-  onComplete: () => void;
+  onComplete: (isDemoMode: boolean) => void;
   caseId: string;
 }
 
@@ -39,7 +39,7 @@ export default function ForensicLoader({ onComplete, caseId }: Props) {
         } else {
           clearInterval(stageInterval);
           setIsFadingOut(true);
-          setTimeout(onComplete, 600); // Smooth CSS transition buffer
+          setTimeout(() => onComplete(false), 600); // Smooth CSS transition buffer
           return prev;
         }
       });
@@ -128,10 +128,10 @@ export default function ForensicLoader({ onComplete, caseId }: Props) {
 
             <button
               type="button"
-              onClick={onComplete}
+              onClick={() => onComplete(true)}
               className="w-full py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-cyan-400 border border-cyan-800/60 text-xs font-mono font-medium transition flex items-center justify-center gap-2 mt-2"
             >
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Bypass Authentication (Examiner Demo Mode)
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Enter Guided 4-Step Judge Demo
             </button>
           </form>
         ) : (
