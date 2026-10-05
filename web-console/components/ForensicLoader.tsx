@@ -128,10 +128,10 @@ export default function ForensicLoader({ onComplete, caseId }: Props) {
 
             <button
               type="button"
-              onClick={() => onComplete(true)}
-              className="w-full py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-cyan-400 border border-cyan-800/60 text-xs font-mono font-medium transition flex items-center justify-center gap-2 mt-2"
+              onClick={() => onComplete(false)}
+              className="w-full py-2.5 rounded-xl bg-slate-950/80 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 text-xs font-mono transition flex items-center justify-center gap-2 mt-2"
             >
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" /> Enter Guided 4-Step Judge Demo
+              <CheckCircle2 className="h-3.5 w-3.5 text-cyan-400" /> Demo / Guest Access (No Credentials)
             </button>
           </form>
         ) : (

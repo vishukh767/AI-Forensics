@@ -98,15 +98,6 @@ export default function Dashboard() {
           {/* TAB 0: CASE OVERVIEW & MISSION BRIEF */}
           {activeTab === 'brief' && (
             <div className="w-full py-2 animate-in fade-in duration-300">
-              {/* Guided 4-Step Judge Demo Bar - ONLY Rendered when Demo is clicked on login */}
-              {isDemoMode && (
-                <GuidedDemoBar
-                  activeTab={activeTab}
-                  onNavigate={(tab) => setActiveTab(tab)}
-                  onExitDemo={() => setIsDemoMode(false)}
-                />
-              )}
-
               {/* Rich Case Overview Dossier */}
               <CaseOverviewWorkspace caseId={caseId} onNavigate={(tab) => setActiveTab(tab)} />
             </div>
