@@ -18,7 +18,7 @@ export default function Dashboard() {
   const [caseId] = useState('CR-CYBER-2026-001');
   const [isBooting, setIsBooting] = useState(true);
   const [isDemoMode, setIsDemoMode] = useState(false);
-  const [activeTab, setActiveTab] = useState<TabType>('overview');
+  const [activeTab, setActiveTab] = useState<TabType>('brief');
   const [graphData, setGraphData] = useState<CytoscapeGraph | null>(null);
 
   useEffect(() => {
@@ -94,17 +94,22 @@ export default function Dashboard() {
       {/* Main Content Area (offset by header h-16 and sidebar w-64) */}
       <div className="pl-64 pt-16 min-h-screen">
         <main className="p-6 max-w-[1720px] mx-auto w-full">
-          {/* Guided 4-Step Judge Demo Bar - ONLY Rendered when Demo is clicked on login */}
-          {isDemoMode && (
-            <GuidedDemoBar
-              activeTab={activeTab}
-              onNavigate={(tab) => setActiveTab(tab)}
-              onExitDemo={() => setIsDemoMode(false)}
-            />
-          )}
+          {/* TAB 0: CASE OVERVIEW & MISSION BRIEF */}
+          {activeTab === 'brief' && (
+            <div className="max-w-6xl mx-auto py-2 animate-in fade-in duration-300">
+              {/* Guided 4-Step Judge Demo Bar - ONLY Rendered when Demo is clicked on login */}
+              {isDemoMode && (
+                <GuidedDemoBar
+                  activeTab={activeTab}
+                  onNavigate={(tab) => setActiveTab(tab)}
+                  onExitDemo={() => setIsDemoMode(false)}
+                />
+              )}
 
-          {/* Universal Above-The-Fold Explanatory Value Banner */}
-          <ForensicHeroBanner caseId={caseId} onNavigate={(tab) => setActiveTab(tab)} />
+              {/* Explanatory Value Banner / Mission Brief */}
+              <ForensicHeroBanner caseId={caseId} onNavigate={(tab) => setActiveTab(tab)} />
+            </div>
+          )}
 
           {/* TAB 1: ATTACK TOPOLOGY & COPILOT */}
           {activeTab === 'overview' && (

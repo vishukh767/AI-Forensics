@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type TabType = 'overview' | 'ingestion' | 'timeline' | 'hypothesis' | 'media' | 'certificate';
+export type TabType = 'brief' | 'overview' | 'ingestion' | 'timeline' | 'hypothesis' | 'media' | 'certificate';
 
 interface SidebarProps {
   activeTab: TabType;
@@ -9,6 +9,7 @@ interface SidebarProps {
 
 export default function WorkbenchSidebar({ activeTab, setActiveTab }: SidebarProps) {
   const navItems: Array<{ id: TabType; label: string; icon: string }> = [
+    { id: 'brief', label: 'Case Overview & Brief', icon: 'shield' },
     { id: 'overview', label: 'Attack Topology & Copilot', icon: 'hub' },
     { id: 'ingestion', label: 'Evidence Intake & Hashes', icon: 'fingerprint' },
     { id: 'timeline', label: 'Super-Timeline Engine', icon: 'reorder' },
