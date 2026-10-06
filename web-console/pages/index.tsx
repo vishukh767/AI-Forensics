@@ -109,21 +109,27 @@ export default function Dashboard() {
       {/* Main Content Area (offset by header h-14 and sidebar w-64) */}
       <div className="pl-64 pt-14 min-h-screen">
         <main className="p-6 max-w-[1720px] mx-auto w-full">
-          {/* TAB 0: CASE OVERVIEW & MISSION BRIEF (STITCH RECENT DESIGN 1: OperationsOverviewView) */}
+          {/* TAB 0: CASE OVERVIEW & MISSION BRIEF */}
           {activeTab === 'brief' && (
             <div className="w-full py-2 animate-in fade-in duration-300">
-              <OperationsOverviewView
-                onNavigate={(mod: ActiveModule) => {
-                  if (mod === 'spectrogram') setActiveTab('timeline');
-                  else if (mod === 'evidence') setActiveTab('ingestion');
-                  else if (mod === 'attack-graph') setActiveTab('overview');
-                  else if (mod === 'hypothesis') setActiveTab('hypothesis');
-                  else if (mod === 'certificates') setActiveTab('certificate');
-                  else setActiveTab('brief');
-                }}
-                onOpenDocketPDF={() => setActiveTab('certificate')}
-                onOpenIngestModal={() => setActiveTab('ingestion')}
-              />
+              {isLightMode ? (
+                /* Light Mode: Stitch Operations Overview Paper Monograph */
+                <OperationsOverviewView
+                  onNavigate={(mod: ActiveModule) => {
+                    if (mod === 'spectrogram') setActiveTab('timeline');
+                    else if (mod === 'evidence') setActiveTab('ingestion');
+                    else if (mod === 'attack-graph') setActiveTab('overview');
+                    else if (mod === 'hypothesis') setActiveTab('hypothesis');
+                    else if (mod === 'certificates') setActiveTab('certificate');
+                    else setActiveTab('brief');
+                  }}
+                  onOpenDocketPDF={() => setActiveTab('certificate')}
+                  onOpenIngestModal={() => setActiveTab('ingestion')}
+                />
+              ) : (
+                /* Dark Mode: Pure Alexandria Archival Dossier (No Light Elements) */
+                <CaseOverviewWorkspace caseId={caseId} onNavigate={(tab) => setActiveTab(tab)} />
+              )}
             </div>
           )}
 
@@ -141,22 +147,28 @@ export default function Dashboard() {
             <EvidenceIntakeHub caseId={caseId} />
           )}
 
-          {/* TAB 3: SUPER-TIMELINE ENGINE (STITCH RECENT DESIGN 2: SuperTimelineView Spectrogram) */}
+          {/* TAB 3: SUPER-TIMELINE ENGINE */}
           {activeTab === 'timeline' && (
             <div className="w-full py-2 animate-in fade-in duration-300">
-              <SuperTimelineView
-                searchQuery=""
-                onNavigate={(mod: ActiveModule) => {
-                  if (mod === 'overview') setActiveTab('brief');
-                  else if (mod === 'evidence') setActiveTab('ingestion');
-                  else if (mod === 'attack-graph') setActiveTab('overview');
-                  else if (mod === 'hypothesis') setActiveTab('hypothesis');
-                  else if (mod === 'certificates') setActiveTab('certificate');
-                  else setActiveTab('timeline');
-                }}
-                onOpenVolatiles={() => {}}
-                onLinkHypothesis={() => {}}
-              />
+              {isLightMode ? (
+                /* Light Mode: Stitch Spectrogram View */
+                <SuperTimelineView
+                  searchQuery=""
+                  onNavigate={(mod: ActiveModule) => {
+                    if (mod === 'overview') setActiveTab('brief');
+                    else if (mod === 'evidence') setActiveTab('ingestion');
+                    else if (mod === 'attack-graph') setActiveTab('overview');
+                    else if (mod === 'hypothesis') setActiveTab('hypothesis');
+                    else if (mod === 'certificates') setActiveTab('certificate');
+                    else setActiveTab('timeline');
+                  }}
+                  onOpenVolatiles={() => {}}
+                  onLinkHypothesis={() => {}}
+                />
+              ) : (
+                /* Dark Mode: Pure Alexandria Super-Timeline (No Light Elements) */
+                <SuperTimelineWorkspace caseId={caseId} />
+              )}
             </div>
           )}
 
