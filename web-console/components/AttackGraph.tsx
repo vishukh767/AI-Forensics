@@ -33,7 +33,7 @@ export default function AttackGraph({ graphData, onNodeSelect }: Props) {
           id: e.data.id || `e_${idx}`,
           source: String(e.data.source),
           target: String(e.data.target),
-          label: String(e.data.label || 'SYNAPTIC_LINK'),
+          label: String(e.data.label || 'LINKS_TO'),
         },
       })),
     ];
@@ -47,79 +47,78 @@ export default function AttackGraph({ graphData, onNodeSelect }: Props) {
         {
           selector: 'node',
           style: {
-            'background-color': '#082f49',
+            'background-color': '#161b22',
             'label': 'data(label)',
-            'color': '#e0f2fe',
-            'font-size': '11px',
-            'font-family': 'Geist, sans-serif',
+            'color': '#c9d1d9',
+            'font-size': '10px',
+            'font-family': 'JetBrains Mono, monospace',
             'text-valign': 'bottom',
-            'text-margin-y': 8,
-            'border-width': 2,
-            'border-color': '#38bdf8',
-            'width': 44,
-            'height': 44,
+            'text-margin-y': 6,
+            'border-width': 1.5,
+            'border-color': '#58a6ff',
+            'width': 36,
+            'height': 36,
+            'shape': 'round-rectangle',
           },
         },
         {
           selector: 'node[type = "Attacker"]',
           style: {
-            'background-color': '#4c0519',
-            'border-color': '#f43f5e',
+            'border-color': '#f85149',
+            'background-color': '#21262d',
           },
         },
         {
           selector: 'node[type = "BankAccount"], node[type = "UPIVPA"]',
           style: {
-            'background-color': '#451a03',
-            'border-color': '#f59e0b',
+            'border-color': '#d29922',
+            'background-color': '#21262d',
           },
         },
         {
           selector: 'node[type = "Device"]',
           style: {
-            'background-color': '#042f2e',
-            'border-color': '#2dd4bf',
+            'border-color': '#3fb950',
+            'background-color': '#21262d',
           },
         },
         {
           selector: 'node[type = "TelecomSIM"]',
           style: {
-            'background-color': '#3b0764',
-            'border-color': '#c084fc',
+            'border-color': '#bc8cff',
+            'background-color': '#21262d',
           },
         },
         {
           selector: 'node:selected',
           style: {
-            'background-color': '#06b6d4',
             'border-color': '#ffffff',
-            'border-width': 3,
-            'width': 50,
-            'height': 50,
+            'border-width': 2.5,
+            'background-color': '#1f6feb',
           },
         },
         {
           selector: 'edge',
           style: {
-            'width': 2,
-            'line-color': 'rgba(56, 189, 248, 0.4)',
-            'target-arrow-color': '#2dd4bf',
+            'width': 1.5,
+            'line-color': '#30363d',
+            'target-arrow-color': '#58a6ff',
             'target-arrow-shape': 'triangle',
             'curve-style': 'bezier',
             'label': 'data(label)',
             'font-size': '9px',
             'font-family': 'JetBrains Mono, monospace',
-            'color': '#7dd3fc',
+            'color': '#8b949e',
             'text-rotation': 'autorotate',
-            'text-background-opacity': 0.9,
-            'text-background-color': '#070f26',
-            'text-background-padding': '3px',
+            'text-background-opacity': 0.95,
+            'text-background-color': '#0d1117',
+            'text-background-padding': '2px',
           },
         },
       ],
       layout: {
         name: 'circle',
-        padding: 50,
+        padding: 40,
       },
     });
 
@@ -149,10 +148,9 @@ export default function AttackGraph({ graphData, onNodeSelect }: Props) {
   }, [graphData, onNodeSelect]);
 
   return (
-    <div className="w-full h-full relative bg-[#040817] rounded-2xl overflow-hidden flex-1 border border-cyan-500/20 shadow-[inset_0_0_40px_rgba(0,0,0,0.8)]">
-      <div className="absolute top-3 left-3 z-10 bg-[#070f26]/80 backdrop-blur-md px-3 py-1 rounded-full border border-cyan-400/30 text-[10px] font-mono text-cyan-300 shadow-[0_0_15px_rgba(56,189,248,0.2)] flex items-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-        Synaptic Neural Topology Canvas (Interactive)
+    <div className="w-full h-full relative bg-[#090d13] overflow-hidden flex-1">
+      <div className="absolute top-2.5 left-2.5 z-10 bg-[#161b22]/90 px-2.5 py-0.5 rounded border border-[#30363d] text-[10px] font-mono text-[#8b949e]">
+        CANVAS: CASE/UCO 2.0 GRAPH CALIBRATED
       </div>
       <div
         ref={containerRef}

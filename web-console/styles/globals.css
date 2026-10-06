@@ -1,73 +1,86 @@
 @import "tailwindcss";
 
 :root {
-  --background: #060913;
-  --foreground: #e0f2fe;
+  --background: #090d13;
+  --foreground: #e6edf3;
 }
 
 @theme {
-  --color-surface-container-lowest: #040711;
-  --color-surface-container-low: #0a0f24;
-  --color-surface-container: #0f172a;
-  --color-surface-container-high: #162038;
-  --color-surface-container-highest: #1e294b;
-  --color-surface: #070c1a;
-  --color-on-surface: #e2f1fd;
-  --color-on-surface-variant: #94a9c9;
-  --color-outline: #475569;
-  --color-outline-variant: #1e293b;
-  --color-primary: #38bdf8;
-  --color-primary-container: #0284c7;
-  --color-on-primary: #002236;
-  --color-secondary: #2dd4bf;
-  --color-secondary-container: #0f766e;
-  --color-on-secondary: #002824;
-  --color-tertiary: #a855f7;
-  --color-tertiary-container: #7e22ce;
-  --color-on-tertiary: #2e0854;
-  --color-error: #f43f5e;
-  --color-error-container: #881337;
+  --color-surface-container-lowest: #05080c;
+  --color-surface-container-low: #090d13;
+  --color-surface-container: #0d1117;
+  --color-surface-container-high: #161b22;
+  --color-surface-container-highest: #21262d;
+  --color-surface: #090d13;
+  --color-on-surface: #e6edf3;
+  --color-on-surface-variant: #8b949e;
+  --color-outline: #30363d;
+  --color-outline-variant: #21262d;
+  --color-primary: #58a6ff;
+  --color-primary-container: #1f6feb;
+  --color-on-primary: #031126;
+  --color-secondary: #3fb950;
+  --color-secondary-container: #238636;
+  --color-on-secondary: #04240c;
+  --color-tertiary: #d29922;
+  --color-tertiary-container: #9e6a03;
+  --color-on-tertiary: #2e1a00;
+  --color-error: #f85149;
+  --color-error-container: #da3633;
 }
 
 body {
-  background-color: #050814;
-  color: #e0f2fe;
+  background-color: #090d13;
+  color: #e6edf3;
   font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
   background-image: 
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.12), transparent),
-    radial-gradient(ellipse 60% 40% at 90% 80%, rgba(168, 85, 247, 0.08), transparent),
-    radial-gradient(ellipse 50% 50% at 10% 60%, rgba(45, 212, 191, 0.08), transparent);
+    linear-gradient(to right, rgba(48, 54, 61, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 54, 61, 0.15) 1px, transparent 1px);
+  background-size: 32px 32px;
   background-attachment: fixed;
 }
 
-/* Electro-Biomorphic Glass Membrane utility */
-.biomorph-card {
-  background: rgba(10, 16, 32, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(56, 189, 248, 0.18);
-  box-shadow: 
-    0 10px 30px -10px rgba(2, 6, 23, 0.7),
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.1),
-    0 0 20px -5px rgba(56, 189, 248, 0.08);
+/* Scientism / Clinical Laboratory Instrument Card */
+.instrument-panel {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
 }
 
-.biomorph-card-glow {
-  background: rgba(12, 20, 42, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(45, 212, 191, 0.28);
-  box-shadow: 
-    0 20px 40px -15px rgba(2, 6, 23, 0.8),
-    inset 0 1px 2px 0 rgba(255, 255, 255, 0.15),
-    0 0 35px -5px rgba(45, 212, 191, 0.15);
+.instrument-panel-active {
+  background: #111620;
+  border: 1px solid #58a6ff;
+  box-shadow: 0 0 0 1px #58a6ff, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
 }
 
-.synapse-pill {
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.15));
-  border: 1px solid rgba(56, 189, 248, 0.3);
-  box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
+.calibrated-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid #30363d;
+  background: #161b22;
+  color: #8b949e;
+}
+
+/* Dense Lab Data Grid */
+.lab-grid {
+  display: grid;
+  gap: 1px;
+  background: #30363d;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.lab-grid > * {
+  background: #0d1117;
 }
 
 code, pre, .font-mono {
@@ -79,7 +92,7 @@ code, pre, .font-mono {
   font-family: 'Material Symbols Outlined';
   font-weight: normal;
   font-style: normal;
-  font-size: 20px;
+  font-size: 18px;
   line-height: 1;
   letter-spacing: normal;
   text-transform: none;
