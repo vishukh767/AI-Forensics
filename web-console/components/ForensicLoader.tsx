@@ -7,12 +7,12 @@ interface Props {
 }
 
 const BOOT_STAGES = [
-  'Verifying examiner enclave credentials (L3 CERT-In)...',
+  'Verifying archive custodian credentials (L3 CERT-In)...',
   'Synchronizing stream-invariant dual hashers (SHA-256 + BLAKE3)...',
-  'Attaching immutable CASE/UCO 2.0 ontology ledger...',
-  'Constructing calibrated attack graph topology...',
+  'Attaching immutable CASE/UCO 2.0 ontology archive...',
+  'Constructing knowledge topology graph...',
   'Validating statutory baseline (BSA 2023 Section 63)...',
-  'Calibration complete. Initializing forensic instrument...'
+  'Archive verification complete. Opening sovereign workbench...'
 ];
 
 export default function ForensicLoader({ onComplete, caseId }: Props) {
@@ -56,45 +56,45 @@ export default function ForensicLoader({ onComplete, caseId }: Props) {
   }, [isBooting, onComplete]);
 
   return (
-    <div className={`fixed inset-0 z-50 bg-[#090d13] flex flex-col items-center justify-center p-6 text-[#e6edf3] select-none transition-opacity duration-500 ease-in-out ${
+    <div className={`fixed inset-0 z-50 bg-[#0b0e14] flex flex-col items-center justify-center p-6 text-[#f1f5f9] select-none transition-opacity duration-500 ease-in-out ${
       isFadingOut ? 'opacity-0 scale-98 pointer-events-none' : 'opacity-100 scale-100'
     }`}>
       <div className="max-w-md w-full relative z-10 flex flex-col items-center text-center">
-        {/* Clinical Instrument Emblem */}
-        <div className="mb-5 p-3 rounded bg-[#161b22] border border-[#30363d] text-[#58a6ff]">
+        {/* Archival Emblem */}
+        <div className="mb-5 p-3 rounded-lg bg-[#141824] border border-[#232b3d] text-[#60a5fa] shadow-lg">
           {isBooting ? (
-            <ShieldCheck className="h-8 w-8 text-[#3fb950] animate-pulse" />
+            <ShieldCheck className="h-8 w-8 text-[#34d399] animate-pulse" />
           ) : (
-            <Lock className="h-8 w-8 text-[#58a6ff]" />
+            <Lock className="h-8 w-8 text-[#fbbf24]" />
           )}
         </div>
 
         {/* Brand */}
-        <h1 className="text-lg font-mono font-bold tracking-wider text-[#e6edf3] flex items-center gap-2">
-          IDFF SOVEREIGN TERMINAL <span className="calibrated-tag text-[#58a6ff] border-[#388bfd]/30">REV 2.4.0</span>
+        <h1 className="text-lg font-mono font-bold tracking-wider text-[#f1f5f9] flex items-center gap-2">
+          IDFF SOVEREIGN TERMINAL <span className="alexandria-gold-tag">ALEXANDRIA v2.4</span>
         </h1>
-        <p className="text-xs font-mono text-[#8b949e] mt-1 mb-6">
-          Statutory Admissibility Instrument • BSA 2023 § 63
+        <p className="text-xs font-mono text-[#94a3b8] mt-1 mb-6">
+          Sovereign Evidence Archive • BSA 2023 § 63
         </p>
 
         {/* Phase 1: Authentication */}
         {!isBooting ? (
-          <form onSubmit={handleLogin} className="w-full instrument-panel p-6 space-y-3.5 text-left font-mono">
+          <form onSubmit={handleLogin} className="w-full alexandria-panel p-6 space-y-3.5 text-left font-mono shadow-xl">
             <div>
-              <label className="text-[10px] text-[#8b949e] block mb-1 flex items-center gap-1.5 uppercase">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#58a6ff]" /> EXAMINER BADGE ID
+              <label className="text-[10px] text-[#94a3b8] block mb-1 flex items-center gap-1.5 uppercase">
+                <ShieldCheck className="h-3.5 w-3.5 text-[#60a5fa]" /> CUSTODIAN BADGE ID
               </label>
               <input
                 type="text"
                 value={badgeId}
                 onChange={(e) => setBadgeId(e.target.value)}
-                className="w-full bg-[#090d13] border border-[#30363d] rounded px-3 py-2 text-xs text-[#58a6ff] focus:outline-none focus:border-[#58a6ff] transition"
+                className="w-full bg-[#0b0e14] border border-[#232b3d] rounded-md px-3 py-2 text-xs text-[#60a5fa] focus:outline-none focus:border-[#3b82f6] transition"
               />
             </div>
 
             <div>
-              <label className="text-[10px] text-[#8b949e] block mb-1 flex items-center gap-1.5 uppercase">
-                <KeyRound className="h-3.5 w-3.5 text-[#3fb950]" /> ENCLAVE PASSKEY
+              <label className="text-[10px] text-[#94a3b8] block mb-1 flex items-center gap-1.5 uppercase">
+                <KeyRound className="h-3.5 w-3.5 text-[#fbbf24]" /> ARCHIVE PASSKEY
               </label>
               <input
                 type="password"
@@ -102,14 +102,14 @@ export default function ForensicLoader({ onComplete, caseId }: Props) {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoFocus
-                className="w-full bg-[#090d13] border border-[#30363d] rounded px-3 py-2 text-xs text-[#e6edf3] placeholder-[#6e7681] focus:outline-none focus:border-[#3fb950] transition"
+                className="w-full bg-[#0b0e14] border border-[#232b3d] rounded-md px-3 py-2 text-xs text-[#f1f5f9] placeholder-[#64748b] focus:outline-none focus:border-[#fbbf24] transition"
               />
             </div>
 
             <button
               type="submit"
               disabled={!password.trim()}
-              className="w-full bg-[#1f6feb] hover:bg-[#388bfd] text-white font-bold py-2 rounded text-xs transition duration-150 disabled:opacity-40 flex items-center justify-center gap-2 border border-[#388bfd]"
+              className="w-full bg-[#2563eb] hover:bg-[#3b82f6] text-white font-bold py-2 rounded-md text-xs transition duration-150 disabled:opacity-40 flex items-center justify-center gap-2 border border-[#3b82f6] shadow-sm"
             >
               Authenticate & Decrypt Case <ArrowRight className="h-3.5 w-3.5" />
             </button>
@@ -117,33 +117,33 @@ export default function ForensicLoader({ onComplete, caseId }: Props) {
             <button
               type="button"
               onClick={() => onComplete(false)}
-              className="w-full py-2 rounded bg-[#161b22] hover:bg-[#21262d] text-[#8b949e] hover:text-[#e6edf3] border border-[#30363d] text-xs transition flex items-center justify-center gap-1.5 mt-1"
+              className="w-full py-2 rounded-md bg-[#141824] hover:bg-[#1a2130] text-[#94a3b8] hover:text-[#f1f5f9] border border-[#232b3d] text-xs transition flex items-center justify-center gap-1.5 mt-1"
             >
-              <CheckCircle2 className="h-3.5 w-3.5 text-[#3fb950]" /> Guest / Demo Preview (Bypass)
+              <CheckCircle2 className="h-3.5 w-3.5 text-[#34d399]" /> Guest / Demo Preview (Bypass)
             </button>
           </form>
         ) : (
           /* Phase 2: Calibration Progress Bar */
-          <div className="w-full instrument-panel p-6 transition-all duration-300 font-mono">
-            <div className="flex justify-between items-center text-xs text-[#8b949e] mb-2.5">
-              <span className="flex items-center gap-2 text-[#58a6ff]">
+          <div className="w-full alexandria-panel p-6 transition-all duration-300 font-mono shadow-xl">
+            <div className="flex justify-between items-center text-xs text-[#94a3b8] mb-2.5">
+              <span className="flex items-center gap-2 text-[#60a5fa]">
                 <Cpu className="h-3.5 w-3.5 animate-spin" /> Calibrating Enclave
               </span>
-              <span className="font-semibold text-[#e6edf3]">{progress}%</span>
+              <span className="font-semibold text-[#fbbf24]">{progress}%</span>
             </div>
 
-            <div className="w-full bg-[#090d13] rounded h-1.5 overflow-hidden border border-[#30363d]">
+            <div className="w-full bg-[#0b0e14] rounded-full h-1.5 overflow-hidden border border-[#232b3d]">
               <div
-                className="h-full bg-[#58a6ff] transition-all duration-300"
+                className="h-full bg-gradient-to-r from-[#2563eb] to-[#fbbf24] transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
 
-            <div className="mt-4 p-2.5 rounded bg-[#090d13] border border-[#30363d] text-left text-[11px] text-[#8b949e]">
-              <div className="flex items-center gap-1.5 text-[#58a6ff] mb-1 text-[10px]">
-                <Terminal className="h-3 w-3" /> TELEMETRY FEED
+            <div className="mt-4 p-2.5 rounded-md bg-[#0b0e14] border border-[#232b3d] text-left text-[11px] text-[#94a3b8]">
+              <div className="flex items-center gap-1.5 text-[#fbbf24] mb-1 text-[10px]">
+                <Terminal className="h-3 w-3" /> ARCHIVE FEED
               </div>
-              <p className="truncate text-[#e6edf3]">
+              <p className="truncate text-[#f1f5f9]">
                 &gt; {BOOT_STAGES[currentStageIndex]}
               </p>
             </div>

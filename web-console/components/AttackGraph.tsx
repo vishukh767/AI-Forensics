@@ -47,15 +47,15 @@ export default function AttackGraph({ graphData, onNodeSelect }: Props) {
         {
           selector: 'node',
           style: {
-            'background-color': '#161b22',
+            'background-color': '#161c28',
             'label': 'data(label)',
-            'color': '#c9d1d9',
+            'color': '#cbd5e1',
             'font-size': '10px',
             'font-family': 'JetBrains Mono, monospace',
             'text-valign': 'bottom',
             'text-margin-y': 6,
             'border-width': 1.5,
-            'border-color': '#58a6ff',
+            'border-color': '#3b82f6',
             'width': 36,
             'height': 36,
             'shape': 'round-rectangle',
@@ -64,29 +64,29 @@ export default function AttackGraph({ graphData, onNodeSelect }: Props) {
         {
           selector: 'node[type = "Attacker"]',
           style: {
-            'border-color': '#f85149',
-            'background-color': '#21262d',
+            'border-color': '#f43f5e',
+            'background-color': '#1e2637',
           },
         },
         {
           selector: 'node[type = "BankAccount"], node[type = "UPIVPA"]',
           style: {
-            'border-color': '#d29922',
-            'background-color': '#21262d',
+            'border-color': '#f59e0b',
+            'background-color': '#1e2637',
           },
         },
         {
           selector: 'node[type = "Device"]',
           style: {
-            'border-color': '#3fb950',
-            'background-color': '#21262d',
+            'border-color': '#10b981',
+            'background-color': '#1e2637',
           },
         },
         {
           selector: 'node[type = "TelecomSIM"]',
           style: {
-            'border-color': '#bc8cff',
-            'background-color': '#21262d',
+            'border-color': '#a855f7',
+            'background-color': '#1e2637',
           },
         },
         {
@@ -94,24 +94,24 @@ export default function AttackGraph({ graphData, onNodeSelect }: Props) {
           style: {
             'border-color': '#ffffff',
             'border-width': 2.5,
-            'background-color': '#1f6feb',
+            'background-color': '#2563eb',
           },
         },
         {
           selector: 'edge',
           style: {
             'width': 1.5,
-            'line-color': '#30363d',
-            'target-arrow-color': '#58a6ff',
+            'line-color': '#2a3449',
+            'target-arrow-color': '#3b82f6',
             'target-arrow-shape': 'triangle',
             'curve-style': 'bezier',
             'label': 'data(label)',
             'font-size': '9px',
             'font-family': 'JetBrains Mono, monospace',
-            'color': '#8b949e',
+            'color': '#94a3b8',
             'text-rotation': 'autorotate',
             'text-background-opacity': 0.95,
-            'text-background-color': '#0d1117',
+            'text-background-color': '#10141d',
             'text-background-padding': '2px',
           },
         },
@@ -148,9 +148,9 @@ export default function AttackGraph({ graphData, onNodeSelect }: Props) {
   }, [graphData, onNodeSelect]);
 
   return (
-    <div className="w-full h-full relative bg-[#090d13] overflow-hidden flex-1">
-      <div className="absolute top-2.5 left-2.5 z-10 bg-[#161b22]/90 px-2.5 py-0.5 rounded border border-[#30363d] text-[10px] font-mono text-[#8b949e]">
-        CANVAS: CASE/UCO 2.0 GRAPH CALIBRATED
+    <div className="w-full h-full relative bg-[#07090e] overflow-hidden flex-1">
+      <div className="absolute top-2.5 left-2.5 z-10 bg-[#161c28]/90 px-2.5 py-0.5 rounded border border-[#232b3d] text-[10px] font-mono text-[#94a3b8]">
+        CANVAS: CASE/UCO 2.0 KNOWLEDGE ONTOLOGY
       </div>
       <div
         ref={containerRef}
