@@ -24,6 +24,7 @@ export default function Dashboard() {
   const [isDemoMode, setIsDemoMode] = useState(false);
   const [activeTab, setActiveTab] = useState<TabType>('brief');
   const [graphData, setGraphData] = useState<CytoscapeGraph | null>(null);
+  const [isLightMode, setIsLightMode] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -84,19 +85,29 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0e17] text-[#dfe2ef] flex flex-col font-['Geist'] antialiased select-none">
+    <div className={`min-h-screen flex flex-col font-['Geist'] antialiased select-none transition-colors duration-200 ${
+      isLightMode ? 'bg-[#f8fafc] text-slate-900' : 'bg-[#0b0e14] text-[#f1f5f9]'
+    }`}>
       <Head>
         <title>IDFF Sovereign Forensics Investigation Workbench</title>
       </Head>
 
-      {/* Top Header */}
-      <WorkbenchHeader caseId={caseId} />
+      {/* Top Header with Theme Toggle */}
+      <WorkbenchHeader
+        caseId={caseId}
+        isLightMode={isLightMode}
+        onToggleTheme={() => setIsLightMode(!isLightMode)}
+      />
 
       {/* Left Sidebar Navigation */}
-      <WorkbenchSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+      <WorkbenchSidebar
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        isLightMode={isLightMode}
+      />
 
-      {/* Main Content Area (offset by header h-16 and sidebar w-64) */}
-      <div className="pl-64 pt-16 min-h-screen">
+      {/* Main Content Area (offset by header h-14 and sidebar w-64) */}
+      <div className="pl-64 pt-14 min-h-screen">
         <main className="p-6 max-w-[1720px] mx-auto w-full">
           {/* TAB 0: CASE OVERVIEW & MISSION BRIEF (STITCH RECENT DESIGN 1: OperationsOverviewView) */}
           {activeTab === 'brief' && (
