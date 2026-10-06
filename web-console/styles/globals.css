@@ -1,39 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a0e17;
-  --foreground: #dfe2ef;
+  --background: #060913;
+  --foreground: #e0f2fe;
 }
 
 @theme {
-  --color-surface-container-lowest: #0a0e17;
-  --color-surface-container-low: #181b25;
-  --color-surface-container: #1c1f29;
-  --color-surface-container-high: #262a34;
-  --color-surface-container-highest: #31353f;
-  --color-surface: #0f131c;
-  --color-on-surface: #dfe2ef;
-  --color-on-surface-variant: #bbc9cd;
-  --color-outline: #859397;
-  --color-outline-variant: #3c494c;
-  --color-primary: #8aebff;
-  --color-primary-container: #22d3ee;
-  --color-on-primary: #00363e;
-  --color-secondary: #45dfa4;
-  --color-secondary-container: #00bd85;
-  --color-on-secondary: #003825;
-  --color-tertiary: #ffd785;
-  --color-tertiary-container: #f2b719;
-  --color-on-tertiary: #402d00;
-  --color-error: #ffb4ab;
-  --color-error-container: #93000a;
+  --color-surface-container-lowest: #040711;
+  --color-surface-container-low: #0a0f24;
+  --color-surface-container: #0f172a;
+  --color-surface-container-high: #162038;
+  --color-surface-container-highest: #1e294b;
+  --color-surface: #070c1a;
+  --color-on-surface: #e2f1fd;
+  --color-on-surface-variant: #94a9c9;
+  --color-outline: #475569;
+  --color-outline-variant: #1e293b;
+  --color-primary: #38bdf8;
+  --color-primary-container: #0284c7;
+  --color-on-primary: #002236;
+  --color-secondary: #2dd4bf;
+  --color-secondary-container: #0f766e;
+  --color-on-secondary: #002824;
+  --color-tertiary: #a855f7;
+  --color-tertiary-container: #7e22ce;
+  --color-on-tertiary: #2e0854;
+  --color-error: #f43f5e;
+  --color-error-container: #881337;
 }
 
 body {
-  background-color: #0a0e17;
-  color: #dfe2ef;
+  background-color: #050814;
+  color: #e0f2fe;
   font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   overflow-x: hidden;
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.12), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 80%, rgba(168, 85, 247, 0.08), transparent),
+    radial-gradient(ellipse 50% 50% at 10% 60%, rgba(45, 212, 191, 0.08), transparent);
+  background-attachment: fixed;
+}
+
+/* Electro-Biomorphic Glass Membrane utility */
+.biomorph-card {
+  background: rgba(10, 16, 32, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: 
+    0 10px 30px -10px rgba(2, 6, 23, 0.7),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 20px -5px rgba(56, 189, 248, 0.08);
+}
+
+.biomorph-card-glow {
+  background: rgba(12, 20, 42, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  box-shadow: 
+    0 20px 40px -15px rgba(2, 6, 23, 0.8),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.15),
+    0 0 35px -5px rgba(45, 212, 191, 0.15);
+}
+
+.synapse-pill {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(168, 85, 247, 0.15));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.15);
 }
 
 code, pre, .font-mono {

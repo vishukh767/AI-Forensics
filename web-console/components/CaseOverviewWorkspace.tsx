@@ -8,120 +8,140 @@ interface Props {
 
 export default function CaseOverviewWorkspace({ caseId, onNavigate }: Props) {
   return (
-    <div className="max-w-[1500px] mx-auto py-2 flex flex-col gap-6 text-[#dfe2ef]">
-      {/* 1. TOP CASE DOSSIER HEADER CARD */}
-      <div className="bg-[#121620] border border-[#2b3547] rounded-xl p-6 shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#22d3ee] via-[#00bd85] to-[#ffd785]"></div>
+    <div className="max-w-[1540px] mx-auto py-2 flex flex-col gap-6 text-[#e0f2fe]">
+      {/* 1. TOP BIOMORPHIC NEXUS CARD */}
+      <div className="biomorph-card-glow rounded-3xl p-7 relative overflow-hidden transition-all duration-300">
+        {/* Synaptic circuit pulse bar */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-500"></div>
+        <div className="absolute -right-20 -top-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-[#20293a]">
-          <div>
-            <div className="flex items-center gap-2 mb-2 flex-wrap">
-              <span className="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 rounded bg-[#22d3ee]/10 text-[#8aebff] border border-[#22d3ee]/40 font-bold">
-                FIRST INFORMATION REPORT (FIR) CYBER CELL #2026/089
+        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-6 border-b border-cyan-500/15">
+          <div className="max-w-4xl">
+            <div className="flex items-center gap-2.5 mb-3 flex-wrap">
+              <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-cyan-950/60 text-cyan-300 border border-cyan-400/40 font-bold shadow-[0_0_12px_rgba(56,189,248,0.2)] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+                FIR CYBER CRIME CELL #2026/089
               </span>
-              <span className="text-[11px] font-mono uppercase tracking-widest px-2.5 py-1 rounded bg-[#00bd85]/15 text-[#45dfa4] border border-[#00bd85]/40 font-bold">
-                EVIDENCE CUSTODY: TAMPER-LOCKED (BSA § 63)
+              <span className="text-[10px] font-mono uppercase tracking-widest px-3 py-1 rounded-full bg-teal-950/60 text-teal-300 border border-teal-400/40 font-bold shadow-[0_0_12px_rgba(45,212,191,0.2)]">
+                BSA 2023 § 63 CRYPTO-CUSTODY
               </span>
-              <span className="text-[11px] font-mono text-[#859397] px-2.5 py-1 rounded bg-[#181d2a] border border-[#263143]">
+              <span className="text-[10px] font-mono text-slate-400 px-3 py-1 rounded-full bg-[#0d162d]/80 border border-slate-700/60">
                 CASE: {caseId}
               </span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white mb-2">
-              National Infrastructure Cyber-Extortion & Fraud Incident Brief
+
+            <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-white mb-2 leading-snug">
+              Autonomous Cyber-Extortion & Multi-Source Evidence Nexus
             </h1>
-            <p className="text-sm text-[#94a3b8] max-w-4xl leading-relaxed">
-              In plain language: Attackers targeted a government contractor workstation with a weaponized spear-phishing PDF, stole internal banking session tokens via PowerShell memory injection, and immediately drained funds through an unauthorized UPI mule account while coordinating via burner phone SIMs.
+            <p className="text-sm text-slate-300 leading-relaxed max-w-4xl font-sans">
+              Spear-phishing attachment infiltrated workstation memory via encrypted PowerShell invocation, exfiltrating pre-authenticated banking tokens into an unauthorized ₹50,000 UPI mule transfer with correlated Indian telecom burner cell towers.
             </p>
           </div>
 
-          {/* Quick Action Button to Step 1 */}
+          {/* Dynamic Action Synapse */}
           <div className="shrink-0 flex flex-col gap-2 w-full lg:w-auto">
             <button
               onClick={() => onNavigate('ingestion')}
-              className="px-5 py-3 rounded-lg bg-[#22d3ee] hover:bg-[#8aebff] text-[#00363e] font-mono text-xs font-bold transition flex items-center justify-center gap-2 shadow-lg active:scale-95"
+              className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-400 via-teal-300 to-sky-400 hover:from-cyan-300 hover:to-teal-200 text-slate-950 font-mono text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(45,212,191,0.4)] active:scale-95"
             >
-              <span className="material-symbols-outlined text-[18px]">play_arrow</span>
-              BEGIN INVESTIGATION (STEP 1: INTAKE)
+              <span className="material-symbols-outlined text-[20px]">play_circle</span>
+              COMMENCE INVESTIGATION (STAGE 1)
             </button>
-            <span className="text-[11px] font-mono text-[#859397] text-center">Standard Procedure: ISO/IEC 27037:2012</span>
+            <span className="text-[11px] font-mono text-slate-400 text-center tracking-wide">
+              Standard: ISO/IEC 27037:2012 Dual-Hash
+            </span>
           </div>
         </div>
 
-        {/* 3 CORE PILLARS: WHAT / WHO / WHY */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-6">
-          <div className="bg-[#181d2a] border border-[#263143] rounded-lg p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="material-symbols-outlined text-[#8aebff] text-[20px]">layers</span>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#8aebff]">1. What Is This Platform?</span>
+        {/* 3 ORGANIC CELLS: WHAT / WHO / WHY */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-6">
+          <div className="biomorph-card rounded-2xl p-5 hover:border-cyan-400/50 transition duration-300 group">
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <div className="p-2 rounded-xl bg-cyan-950/80 text-cyan-300 border border-cyan-500/30 group-hover:scale-110 transition">
+                <span className="material-symbols-outlined text-[20px]">layers</span>
+              </div>
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">
+                1. What Is This Platform?
+              </span>
             </div>
-            <p className="text-xs text-[#cbd5e1] leading-relaxed">
-              An all-in-one digital forensics suite designed to replace 5 disconnected tools. It ingests hard drives, network PCAPs, Windows event logs, cell phone tower CDRs, and UPI bank ledgers into a single unified timeline and attack graph.
+            <p className="text-xs text-slate-300 leading-relaxed font-sans">
+              An all-in-one sovereign forensics workstation integrating network PCAPs, Windows EVTX logs, Indian cell tower CDRs, and UPI bank ledgers into an organic CASE-UCO attack graph.
             </p>
           </div>
 
-          <div className="bg-[#181d2a] border border-[#263143] rounded-lg p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="material-symbols-outlined text-[#45dfa4] text-[20px]">gavel</span>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#45dfa4]">2. Who Uses It & For What?</span>
+          <div className="biomorph-card rounded-2xl p-5 hover:border-teal-400/50 transition duration-300 group">
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <div className="p-2 rounded-xl bg-teal-950/80 text-teal-300 border border-teal-500/30 group-hover:scale-110 transition">
+                <span className="material-symbols-outlined text-[20px]">gavel</span>
+              </div>
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-teal-300">
+                2. Who Uses It & For What?
+              </span>
             </div>
-            <p className="text-xs text-[#cbd5e1] leading-relaxed">
-              Cyber Police (CyPAD), CERT-In incident responders, state FSL examiners, and public prosecutors who need proof that stands up against strict defense cross-examination under the Bharatiya Sakshya Adhiniyam (BSA) 2023.
+            <p className="text-xs text-slate-300 leading-relaxed font-sans">
+              Cyber Police (CyPAD), CERT-In incident responders, state FSLs, and public prosecutors who require court-tested evidence adhering to the Bharatiya Sakshya Adhiniyam 2023.
             </p>
           </div>
 
-          <div className="bg-[#181d2a] border border-[#263143] rounded-lg p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="material-symbols-outlined text-[#ffd785] text-[20px]">verified_user</span>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#ffd785]">3. Why Does It Matter?</span>
+          <div className="biomorph-card rounded-2xl p-5 hover:border-purple-400/50 transition duration-300 group">
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <div className="p-2 rounded-xl bg-purple-950/80 text-purple-300 border border-purple-500/30 group-hover:scale-110 transition">
+                <span className="material-symbols-outlined text-[20px]">verified_user</span>
+              </div>
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-purple-300">
+                3. Why Does It Matter?
+              </span>
             </div>
-            <p className="text-xs text-[#cbd5e1] leading-relaxed">
-              Standard AI tools hallucinate and get evidence thrown out of court. IDFF computes mathematical dual hashes (SHA-256 + BLAKE3) on intake, anchors every copilot insight to raw byte offsets, and exports legally signed Section 63 court certificates.
+            <p className="text-xs text-slate-300 leading-relaxed font-sans">
+              Prevents AI hallucinations by computing mathematical stream-invariant dual hashes (SHA-256 + BLAKE3) on intake, tying every copilot insight to raw byte offsets.
             </p>
           </div>
         </div>
       </div>
 
-      {/* 2. THE 4-STEP INVESTIGATIVE ROADMAP (HOW TO SOLVE THE CASE) */}
-      <div className="bg-[#121620] border border-[#2b3547] rounded-xl p-6 shadow-xl">
-        <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#20293a]">
+      {/* 2. THE 4-STAGE INVESTIGATIVE FLOW */}
+      <div className="biomorph-card rounded-3xl p-7 shadow-2xl">
+        <div className="flex items-center justify-between pb-4 mb-6 border-b border-cyan-500/15">
           <div>
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#22d3ee]">route</span>
-              Standard Operating Procedure (SOP): 4-Stage Forensic Workflow
+            <h2 className="text-base font-bold text-white flex items-center gap-2.5">
+              <span className="p-1.5 rounded-xl bg-cyan-950/70 border border-cyan-400/30 text-cyan-300">
+                <span className="material-symbols-outlined text-[18px]">route</span>
+              </span>
+              Standard Operating Procedure (SOP): 4-Stage Investigative Pathways
             </h2>
-            <p className="text-xs text-[#94a3b8] mt-0.5">
-              Follow these sequential modules to reconstruct the breach, establish chain of custody, and draft the charge-sheet.
+            <p className="text-xs text-slate-400 mt-1">
+              Traverse these sequential neural modules to reconstruct the incident chain and sign the judicial dossier.
             </p>
           </div>
-          <span className="text-xs font-mono text-[#859397] bg-[#181d2a] px-3 py-1 rounded border border-[#263143]">
-            SUTRAM-2026 BENCHMARK WORKFLOW
+          <span className="text-xs font-mono text-cyan-300 bg-cyan-950/50 px-3 py-1.5 rounded-full border border-cyan-500/30 shadow-[0_0_10px_rgba(56,189,248,0.15)]">
+            SUTRAM-2026 FORENSIC RUNBOOK
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* STEP 1 */}
           <div 
             onClick={() => onNavigate('ingestion')}
-            className="cursor-pointer group bg-[#181d2a] hover:bg-[#1e2536] border border-[#263143] hover:border-[#22d3ee]/60 rounded-xl p-4 transition-all duration-200 flex flex-col justify-between"
+            className="cursor-pointer group biomorph-card hover:biomorph-card-glow rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between hover:scale-[1.02]"
           >
             <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#22d3ee]/10 text-[#8aebff] border border-[#22d3ee]/30">
+              <div className="flex items-center justify-between mb-3.5">
+                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-cyan-950/80 text-cyan-300 border border-cyan-400/30">
                   STAGE 1
                 </span>
-                <span className="material-symbols-outlined text-[#859397] group-hover:text-[#22d3ee] transition text-[18px]">
-                  fingerprint
+                <span className="p-1.5 rounded-xl bg-slate-900/80 text-cyan-400 group-hover:scale-110 transition">
+                  <span className="material-symbols-outlined text-[18px]">fingerprint</span>
                 </span>
               </div>
-              <h3 className="text-sm font-bold text-white group-hover:text-[#8aebff] transition mb-1">
+              <h3 className="text-sm font-bold text-white group-hover:text-cyan-300 transition mb-1.5">
                 Evidence Intake & Hashes
               </h3>
-              <p className="text-xs text-[#94a3b8] leading-relaxed mb-3">
-                Non-destructive write-blocked file ingestion. Computes real-time SHA-256 + BLAKE3 dual hashes to ensure 100% bit-preservation.
+              <p className="text-xs text-slate-300 leading-relaxed mb-3">
+                Non-destructive write-blocked evidence intake with real-time SHA-256 + BLAKE3 dual hashes.
               </p>
             </div>
-            <div className="pt-3 border-t border-[#263143] flex items-center justify-between text-[11px] font-mono text-[#8aebff]">
-              <span>Exhibits: 4 Files</span>
+            <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-cyan-300">
+              <span>Exhibits: 4 Sealed Files</span>
               <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition">arrow_forward</span>
             </div>
           </div>
@@ -129,25 +149,25 @@ export default function CaseOverviewWorkspace({ caseId, onNavigate }: Props) {
           {/* STEP 2 */}
           <div 
             onClick={() => onNavigate('overview')}
-            className="cursor-pointer group bg-[#181d2a] hover:bg-[#1e2536] border border-[#263143] hover:border-[#45dfa4]/60 rounded-xl p-4 transition-all duration-200 flex flex-col justify-between"
+            className="cursor-pointer group biomorph-card hover:biomorph-card-glow rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between hover:scale-[1.02]"
           >
             <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#00bd85]/15 text-[#45dfa4] border border-[#00bd85]/40">
+              <div className="flex items-center justify-between mb-3.5">
+                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-teal-950/80 text-teal-300 border border-teal-400/30">
                   STAGE 2
                 </span>
-                <span className="material-symbols-outlined text-[#859397] group-hover:text-[#45dfa4] transition text-[18px]">
-                  hub
+                <span className="p-1.5 rounded-xl bg-slate-900/80 text-teal-400 group-hover:scale-110 transition">
+                  <span className="material-symbols-outlined text-[18px]">hub</span>
                 </span>
               </div>
-              <h3 className="text-sm font-bold text-white group-hover:text-[#45dfa4] transition mb-1">
+              <h3 className="text-sm font-bold text-white group-hover:text-teal-300 transition mb-1.5">
                 Attack Topology & Copilot
               </h3>
-              <p className="text-xs text-[#94a3b8] leading-relaxed mb-3">
-                Interactive graph visualizer connecting initial spear-phish, memory execution, C2 IP beaconing, UPI transaction, and cell tower coordinates.
+              <p className="text-xs text-slate-300 leading-relaxed mb-3">
+                Interactive graph visualizer mapping initial spear-phish, process execution, and UPI exfiltration.
               </p>
             </div>
-            <div className="pt-3 border-t border-[#263143] flex items-center justify-between text-[11px] font-mono text-[#45dfa4]">
+            <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-teal-300">
               <span>Zero-Hallucination AI</span>
               <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition">arrow_forward</span>
             </div>
@@ -156,25 +176,25 @@ export default function CaseOverviewWorkspace({ caseId, onNavigate }: Props) {
           {/* STEP 3 */}
           <div 
             onClick={() => onNavigate('timeline')}
-            className="cursor-pointer group bg-[#181d2a] hover:bg-[#1e2536] border border-[#263143] hover:border-[#ffd785]/60 rounded-xl p-4 transition-all duration-200 flex flex-col justify-between"
+            className="cursor-pointer group biomorph-card hover:biomorph-card-glow rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between hover:scale-[1.02]"
           >
             <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#ffd785]/10 text-[#ffd785] border border-[#ffd785]/30">
+              <div className="flex items-center justify-between mb-3.5">
+                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-purple-950/80 text-purple-300 border border-purple-400/30">
                   STAGE 3
                 </span>
-                <span className="material-symbols-outlined text-[#859397] group-hover:text-[#ffd785] transition text-[18px]">
-                  reorder
+                <span className="p-1.5 rounded-xl bg-slate-900/80 text-purple-400 group-hover:scale-110 transition">
+                  <span className="material-symbols-outlined text-[18px]">reorder</span>
                 </span>
               </div>
-              <h3 className="text-sm font-bold text-white group-hover:text-[#ffd785] transition mb-1">
+              <h3 className="text-sm font-bold text-white group-hover:text-purple-300 transition mb-1.5">
                 Super-Timeline Engine
               </h3>
-              <p className="text-xs text-[#94a3b8] leading-relaxed mb-3">
-                Microsecond chronological playback powered by ClickHouse OLAP. Filter simultaneously across host events, network flows, and financial logs.
+              <p className="text-xs text-slate-300 leading-relaxed mb-3">
+                Microsecond chronological event replay across host events, network flows, and UPI logs via ClickHouse.
               </p>
             </div>
-            <div className="pt-3 border-t border-[#263143] flex items-center justify-between text-[11px] font-mono text-[#ffd785]">
+            <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-purple-300">
               <span>ClickHouse OLAP</span>
               <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition">arrow_forward</span>
             </div>
@@ -183,124 +203,125 @@ export default function CaseOverviewWorkspace({ caseId, onNavigate }: Props) {
           {/* STEP 4 */}
           <div 
             onClick={() => onNavigate('certificate')}
-            className="cursor-pointer group bg-[#181d2a] hover:bg-[#1e2536] border border-[#263143] hover:border-[#45dfa4]/60 rounded-xl p-4 transition-all duration-200 flex flex-col justify-between"
+            className="cursor-pointer group biomorph-card hover:biomorph-card-glow rounded-2xl p-5 transition-all duration-300 flex flex-col justify-between hover:scale-[1.02]"
           >
             <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-[#00bd85]/15 text-[#45dfa4] border border-[#00bd85]/40">
+              <div className="flex items-center justify-between mb-3.5">
+                <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-teal-950/80 text-teal-300 border border-teal-400/30">
                   STAGE 4
                 </span>
-                <span className="material-symbols-outlined text-[#859397] group-hover:text-[#45dfa4] transition text-[18px]">
-                  verified
+                <span className="p-1.5 rounded-xl bg-slate-900/80 text-teal-400 group-hover:scale-110 transition">
+                  <span className="material-symbols-outlined text-[18px]">verified</span>
                 </span>
               </div>
-              <h3 className="text-sm font-bold text-white group-hover:text-[#45dfa4] transition mb-1">
+              <h3 className="text-sm font-bold text-white group-hover:text-teal-300 transition mb-1.5">
                 BSA Sec 63 Court Cert
               </h3>
-              <p className="text-xs text-[#94a3b8] leading-relaxed mb-3">
-                One-click automated statutory certificate generator with cryptographic hashes, examiner digital signature, and exportable PDF case dossier.
+              <p className="text-xs text-slate-300 leading-relaxed mb-3">
+                Automated statutory court certificate with examiner cryptographic signature and exportable PDF dossier.
               </p>
             </div>
-            <div className="pt-3 border-t border-[#263143] flex items-center justify-between text-[11px] font-mono text-[#45dfa4]">
-              <span>Court Dossier Ready</span>
+            <div className="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-teal-300">
+              <span>Judicial Admissibility</span>
               <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition">arrow_forward</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 3. CASE ARTIFACTS & EVIDENCE LEDGER SUMMARY */}
+      {/* 3. CELLULAR EVIDENCE TABLE & ATTRIBUTION POD */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Incident Summary Table */}
-        <div className="lg:col-span-2 bg-[#121620] border border-[#2b3547] rounded-xl p-6 shadow-xl">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#20293a]">
+        <div className="lg:col-span-2 biomorph-card rounded-3xl p-6 shadow-2xl">
+          <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-cyan-500/15">
             <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#8aebff] text-[18px]">inventory_2</span>
-              Intake Evidence Ledger & Chain of Custody
+              <span className="material-symbols-outlined text-cyan-300 text-[20px]">inventory_2</span>
+              Intake Evidence Ledger & Bit-Invariant Custody
             </h3>
-            <span className="text-[11px] font-mono text-[#45dfa4]">ALL HASHES LOCKED & VALIDATED</span>
+            <span className="text-[11px] font-mono text-teal-300 bg-teal-950/60 px-2.5 py-0.5 rounded-full border border-teal-500/30">
+              ALL HASHES LOCKED & VALIDATED
+            </span>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left font-mono text-xs">
               <thead>
-                <tr className="border-b border-[#263143] text-[#859397] text-[10px] uppercase">
-                  <th className="pb-2">Exhibit Name</th>
-                  <th className="pb-2">Evidence Class</th>
-                  <th className="pb-2">SHA-256 Digest</th>
-                  <th className="pb-2 text-right">Integrity</th>
+                <tr className="border-b border-slate-800/80 text-slate-400 text-[10px] uppercase">
+                  <th className="pb-2.5">Exhibit Name</th>
+                  <th className="pb-2.5">Evidence Class</th>
+                  <th className="pb-2.5">SHA-256 Digest</th>
+                  <th className="pb-2.5 text-right">Integrity</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1e2536] text-[#cbd5e1]">
-                <tr>
-                  <td className="py-2.5 font-bold text-white">disk_image_srv04.E01</td>
-                  <td className="py-2.5 text-[#8aebff]">Physical Bitstream E01</td>
-                  <td className="py-2.5 text-[#94a3b8]">8a7c8801bfe49a71...</td>
-                  <td className="py-2.5 text-right text-[#45dfa4] font-semibold">VERIFIED</td>
+              <tbody className="divide-y divide-slate-800/50 text-slate-300">
+                <tr className="hover:bg-slate-900/40 transition">
+                  <td className="py-3 font-bold text-white">disk_image_srv04.E01</td>
+                  <td className="py-3 text-cyan-300">Physical Bitstream E01</td>
+                  <td className="py-3 text-slate-400 font-mono">8a7c8801bfe49a71...</td>
+                  <td className="py-3 text-right text-teal-400 font-semibold">VERIFIED</td>
                 </tr>
-                <tr>
-                  <td className="py-2.5 font-bold text-white">sample_traffic.pcap</td>
-                  <td className="py-2.5 text-[#8aebff]">Network Raw Flow Dump</td>
-                  <td className="py-2.5 text-[#94a3b8]">7ca73ba8e34053a5...</td>
-                  <td className="py-2.5 text-right text-[#45dfa4] font-semibold">VERIFIED</td>
+                <tr className="hover:bg-slate-900/40 transition">
+                  <td className="py-3 font-bold text-white">sample_traffic.pcap</td>
+                  <td className="py-3 text-cyan-300">Network Raw Flow Dump</td>
+                  <td className="py-3 text-slate-400 font-mono">7ca73ba8e34053a5...</td>
+                  <td className="py-3 text-right text-teal-400 font-semibold">VERIFIED</td>
                 </tr>
-                <tr>
-                  <td className="py-2.5 font-bold text-white">airtel_cdr_suspect_tower.csv</td>
-                  <td className="py-2.5 text-[#ffd785]">Indian Telecom CDR (DoT)</td>
-                  <td className="py-2.5 text-[#94a3b8]">c4ca4238a0b92382...</td>
-                  <td className="py-2.5 text-right text-[#45dfa4] font-semibold">VERIFIED</td>
+                <tr className="hover:bg-slate-900/40 transition">
+                  <td className="py-3 font-bold text-white">airtel_cdr_suspect_tower.csv</td>
+                  <td className="py-3 text-amber-300">Indian Telecom CDR (DoT)</td>
+                  <td className="py-3 text-slate-400 font-mono">c4ca4238a0b92382...</td>
+                  <td className="py-3 text-right text-teal-400 font-semibold">VERIFIED</td>
                 </tr>
-                <tr>
-                  <td className="py-2.5 font-bold text-white">npci_upi_fastlog_txn.csv</td>
-                  <td className="py-2.5 text-[#ffd785]">NPCI Banking Transfer Log</td>
-                  <td className="py-2.5 text-[#94a3b8]">d41d8cd98f00b204...</td>
-                  <td className="py-2.5 text-right text-[#45dfa4] font-semibold">VERIFIED</td>
+                <tr className="hover:bg-slate-900/40 transition">
+                  <td className="py-3 font-bold text-white">npci_upi_fastlog_txn.csv</td>
+                  <td className="py-3 text-amber-300">NPCI Banking Transfer Log</td>
+                  <td className="py-3 text-slate-400 font-mono">d41d8cd98f00b204...</td>
+                  <td className="py-3 text-right text-teal-400 font-semibold">VERIFIED</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        {/* Forensic Examiner Attribution Box */}
-        <div className="bg-[#121620] border border-[#2b3547] rounded-xl p-6 shadow-xl flex flex-col justify-between">
+        {/* Examiner Attribution Cell */}
+        <div className="biomorph-card rounded-3xl p-6 shadow-2xl flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#20293a]">
+            <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-cyan-500/15">
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <span className="material-symbols-outlined text-[#ffd785] text-[18px]">verified</span>
+                <span className="material-symbols-outlined text-amber-300 text-[20px]">verified</span>
                 Investigative Attribution
               </h3>
-              <span className="text-[10px] font-mono text-[#ffd785] bg-[#ffd785]/10 px-2 py-0.5 rounded border border-[#ffd785]/30">
-                HIGH CONFIDENCE
+              <span className="text-[10px] font-mono text-amber-300 bg-amber-950/60 px-2.5 py-0.5 rounded-full border border-amber-500/30">
+                HIGH FIDELITY (98.4%)
               </span>
             </div>
 
-            <div className="space-y-3 text-xs">
+            <div className="space-y-3.5 text-xs">
               <div>
-                <span className="text-[#859397] font-mono text-[10px] block">PRIMARY THREAT ACTOR</span>
+                <span className="text-slate-400 font-mono text-[10px] block">PRIMARY THREAT ACTOR</span>
                 <span className="font-bold text-white text-sm">APT-IND // Tracked Cell 99</span>
               </div>
               <div>
-                <span className="text-[#859397] font-mono text-[10px] block">INITIAL VECTOR</span>
-                <span className="text-[#cbd5e1]">Spear-Phishing Attachment (Invoice #991.pdf)</span>
+                <span className="text-slate-400 font-mono text-[10px] block">INITIAL VECTOR</span>
+                <span className="text-slate-200">Spear-Phishing PDF (Invoice #991.pdf)</span>
               </div>
               <div>
-                <span className="text-[#859397] font-mono text-[10px] block">UNAUTHORIZED FINANCIAL DRAIN</span>
-                <span className="text-[#45dfa4] font-mono font-bold text-sm">₹50,000 via fraudster99@ybl</span>
+                <span className="text-slate-400 font-mono text-[10px] block">FINANCIAL DRAIN</span>
+                <span className="text-teal-300 font-mono font-bold text-sm">₹50,000 via fraudster99@ybl</span>
               </div>
               <div>
-                <span className="text-[#859397] font-mono text-[10px] block">BURNING TELECOM LINK</span>
-                <span className="text-[#cbd5e1] font-mono">+91 98110-XXXXX (IMSI 40445...)</span>
+                <span className="text-slate-400 font-mono text-[10px] block">TELECOM CORRELATION</span>
+                <span className="text-slate-200 font-mono">+91 98110-XXXXX (IMSI 40445...)</span>
               </div>
             </div>
           </div>
 
-          <div className="pt-4 mt-4 border-t border-[#20293a]">
+          <div className="pt-4 mt-4 border-t border-slate-800/80">
             <button
               onClick={() => onNavigate('overview')}
-              className="w-full py-2.5 rounded-lg bg-[#181d2a] hover:bg-[#20283c] border border-[#2b3547] text-white font-mono text-xs font-semibold transition flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-2xl bg-[#0b142b]/90 hover:bg-[#132247] border border-cyan-500/30 hover:border-cyan-400/60 text-cyan-200 font-mono text-xs font-semibold transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(56,189,248,0.15)]"
             >
-              <span className="material-symbols-outlined text-[16px] text-[#8aebff]">visibility</span>
-              View Live Attack Graph Correlation
+              <span className="material-symbols-outlined text-[18px] text-cyan-400">visibility</span>
+              Launch Synaptic Graph Correlation
             </button>
           </div>
         </div>

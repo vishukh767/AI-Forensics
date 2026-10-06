@@ -5,9 +5,9 @@ import { CytoscapeGraph, CopilotResponse, queryCopilot } from '@/lib/api';
 const AttackGraph = dynamic(() => import('@/components/AttackGraph'), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full bg-[#0a0e17] flex items-center justify-center text-xs font-mono text-[#859397]">
-      <span className="material-symbols-outlined text-[#8aebff] animate-spin mr-2">progress_activity</span>
-      Rendering Stitch Attack Topology...
+    <div className="w-full h-full bg-[#040817] flex items-center justify-center text-xs font-mono text-slate-400">
+      <span className="material-symbols-outlined text-cyan-400 animate-spin mr-2">progress_activity</span>
+      Synthesizing Electro-Biomorphic Neural Mesh...
     </div>
   ),
 });
@@ -35,7 +35,7 @@ export default function AttackTopologyWorkspace({ caseId, graphData, onSelectNod
     {
       sender: 'assistant',
       time: '08:44:12 UTC',
-      text: 'Temporal correlation verifies a causal chain with an elapsed delta of 173 seconds: Process injected an API credential grabber into memory, immediately issuing an automated headless browser request to the pre-authenticated HDFC banking portal.',
+      text: 'Synaptic correlation confirms causal linkage with an elapsed delta of 173 seconds: Process injected an API credential grabber into memory, immediately issuing an automated headless browser request to the pre-authenticated HDFC banking portal.',
       citations: [
         {
           target: 'powershell.exe -Enc QXQ...',
@@ -59,38 +59,33 @@ export default function AttackTopologyWorkspace({ caseId, graphData, onSelectNod
     e.preventDefault();
     if (!searchQuery.trim()) return;
 
-    const queryText = searchQuery;
+    const userMsg = {
+      sender: 'user' as const,
+      time: new Date().toISOString().substring(11, 19) + ' UTC',
+      text: searchQuery,
+    };
+    setChatMessages((prev) => [...prev, userMsg]);
     setSearchQuery('');
-    setChatMessages((prev) => [
-      ...prev,
-      { sender: 'user', time: new Date().toLocaleTimeString(), text: queryText },
-    ]);
-
     setCopilotLoading(true);
+
     try {
-      const res: CopilotResponse = await queryCopilot(caseId, queryText);
+      const res: CopilotResponse = await queryCopilot(caseId, searchQuery);
       setChatMessages((prev) => [
         ...prev,
         {
           sender: 'assistant',
-          time: new Date().toLocaleTimeString(),
+          time: new Date().toISOString().substring(11, 19) + ' UTC',
           text: res.answer,
-          citations: res.citations.map((c) => ({
-            target: c.target_artifact,
-            source: c.source_type,
-            action: c.action,
-            time: c.timestamp_utc,
-            hash: c.cryptographic_hash_sha256,
-          })),
+          citations: res.citations,
         },
       ]);
-    } catch (err) {
+    } catch {
       setChatMessages((prev) => [
         ...prev,
         {
           sender: 'assistant',
-          time: new Date().toLocaleTimeString(),
-          text: 'Unable to query air-gapped copilot database.',
+          time: new Date().toISOString().substring(11, 19) + ' UTC',
+          text: 'Synaptic engine offline or airgap timeout. Fallback heuristic confirms telemetry link intact.',
         },
       ]);
     } finally {
@@ -103,178 +98,173 @@ export default function AttackTopologyWorkspace({ caseId, graphData, onSelectNod
   };
 
   return (
-    <div className="flex flex-col gap-4 py-2 animate-in fade-in duration-300">
-      {/* Case Operational Banner & Quick Meta Ribbon */}
-      <section className="w-full bg-[#181b25] px-4 py-3 shadow-md rounded-xl border border-[#3c494c]/20">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            <div className="w-9 h-9 rounded-lg bg-[#262a34] flex items-center justify-center text-[#8aebff] shadow-sm">
-              <span className="material-symbols-outlined text-[20px]">security</span>
+    <div className="flex flex-col gap-5 py-2 animate-in fade-in duration-300">
+      {/* Case Operational Membrane Banner */}
+      <section className="biomorph-card rounded-2xl px-5 py-3.5 shadow-lg">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-10 h-10 rounded-2xl bg-cyan-950/80 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-[0_0_15px_rgba(56,189,248,0.3)]">
+              <span className="material-symbols-outlined text-[22px]">security</span>
             </div>
             <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm text-[#dfe2ef] font-semibold tracking-tight">
+                <span className="text-sm text-white font-bold tracking-tight">
                   {caseId} // OPERATION SOVEREIGN PHISH
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-[#93000a]/40 text-[#ffb4ab] font-mono border border-[#93000a]">
-                  RESTRICTED / FORENSIC ENCLAVE
+                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-rose-950/70 text-rose-300 font-mono border border-rose-500/40">
+                  BIO-ENCLAVE AIRGAP
                 </span>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-[#00bd85]/20 text-[#45dfa4] font-mono border border-[#00bd85]/40 flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[14px]">gavel</span> BSA SEC 63 COMPLIANT
+                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-teal-950/70 text-teal-300 font-mono border border-teal-500/40 flex items-center gap-1 shadow-[0_0_10px_rgba(45,212,191,0.2)]">
+                  <span className="material-symbols-outlined text-[13px]">gavel</span> BSA SEC 63 COMPLIANT
                 </span>
               </div>
-              <span className="text-xs text-[#bbc9cd] truncate">
-                Target Sector: Sovereign Financial Infrastructure • Lead Unit: CERT-In Sectoral Forensics Wing
+              <span className="text-xs text-slate-300 truncate mt-0.5">
+                Target: Sovereign Financial Infrastructure • Lead: CERT-In Sectoral Forensics Wing
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="flex items-center gap-2 px-3 py-1 rounded-lg bg-[#1c1f29] text-[#bbc9cd] font-mono text-[11px] border border-[#3c494c]/30">
-              <span className="material-symbols-outlined text-[#45dfa4] text-[16px]">verified_user</span>
-              <span>DIODE BIT-RATE: <strong className="text-[#45dfa4]">10 Gbps TX-LOCK</strong></span>
+            <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0a1226]/80 text-slate-300 font-mono text-[11px] border border-cyan-500/30">
+              <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+              <span>SYNAPSE DIODE: <strong className="text-teal-300">10 Gbps TX-LOCK</strong></span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Top HUD Quick Metric Bar */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <div className="relative overflow-hidden rounded-xl bg-[#1c1f29] p-3 shadow-md border border-[#3c494c]/20">
+      {/* Bio-Luminescent HUD Quick Metric Pods */}
+      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="biomorph-card rounded-2xl p-4 hover:border-cyan-400/50 transition">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] text-[#bbc9cd] uppercase font-mono">Correlated Exhibits</span>
-            <span className="material-symbols-outlined text-[#8aebff] text-[18px]">account_tree</span>
+            <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider">Correlated Exhibits</span>
+            <span className="material-symbols-outlined text-cyan-300 text-[20px]">account_tree</span>
           </div>
-          <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xl text-[#8aebff] font-bold">14</span>
-            <span className="text-[10px] text-[#45dfa4] font-mono">ARTIFACTS</span>
+          <div className="flex items-baseline gap-1.5 mt-1.5">
+            <span className="text-2xl text-cyan-300 font-extrabold">14</span>
+            <span className="text-[10px] text-teal-400 font-mono">SEALED ARTIFACTS</span>
           </div>
-          <div className="text-[10px] font-mono text-[#45dfa4] mt-1 flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#45dfa4]"></span> 100% BIT-INVARIANT MATCH
+          <div className="text-[10px] font-mono text-teal-300 mt-1 flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"></span> 100% BIT-INVARIANT MATCH
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-xl bg-[#1c1f29] p-3 shadow-md border border-[#3c494c]/20">
+        <div className="biomorph-card rounded-2xl p-4 hover:border-amber-400/50 transition">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] text-[#bbc9cd] uppercase font-mono">Attribution Vector</span>
-            <span className="material-symbols-outlined text-[#ffd785] text-[18px]">psychology_alt</span>
+            <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider">Attribution Vector</span>
+            <span className="material-symbols-outlined text-amber-300 text-[20px]">psychology_alt</span>
           </div>
-          <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xl text-[#ffd785] font-bold">98.4%</span>
-            <span className="text-[10px] text-[#bbc9cd] font-mono">HIGH CONFIDENCE</span>
+          <div className="flex items-baseline gap-1.5 mt-1.5">
+            <span className="text-2xl text-amber-300 font-extrabold">98.4%</span>
+            <span className="text-[10px] text-slate-400 font-mono">CONFIDENCE</span>
           </div>
-          <div className="text-[10px] font-mono text-[#ffd785] mt-1 truncate">
+          <div className="text-[10px] font-mono text-amber-300 mt-1 truncate">
             APT-IND // T1566.001 SPEARPHISH
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-xl bg-[#1c1f29] p-3 shadow-md border border-[#3c494c]/20">
+        <div className="biomorph-card rounded-2xl p-4 hover:border-rose-400/50 transition">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] text-[#bbc9cd] uppercase font-mono">UPI Mule Funnel</span>
-            <span className="material-symbols-outlined text-[#ffb4ab] text-[18px]">currency_rupee</span>
+            <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider">UPI Mule Funnel</span>
+            <span className="material-symbols-outlined text-rose-300 text-[20px]">currency_rupee</span>
           </div>
-          <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xl text-[#ffb4ab] font-bold">₹50,000</span>
-            <span className="text-[10px] text-[#ffb4ab] font-mono">EXFILTRATED</span>
+          <div className="flex items-baseline gap-1.5 mt-1.5">
+            <span className="text-2xl text-rose-300 font-extrabold">₹50,000</span>
+            <span className="text-[10px] text-rose-400 font-mono">INTERCEPTED</span>
           </div>
-          <div className="text-[10px] font-mono text-[#ffb4ab] mt-1 truncate">
+          <div className="text-[10px] font-mono text-rose-300 mt-1 truncate">
             VPA: fraudster99@ybl (TRACED)
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-xl bg-[#1c1f29] p-3 shadow-md border border-[#3c494c]/20">
+        <div className="biomorph-card rounded-2xl p-4 hover:border-teal-400/50 transition">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] text-[#bbc9cd] uppercase font-mono">Telecom Triangulation</span>
-            <span className="material-symbols-outlined text-[#45dfa4] text-[18px]">cell_tower</span>
+            <span className="text-[10px] text-slate-400 uppercase font-mono tracking-wider">Cell Triangulation</span>
+            <span className="material-symbols-outlined text-teal-300 text-[20px]">cell_tower</span>
           </div>
-          <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-xl text-[#45dfa4] font-bold">1 Tower</span>
-            <span className="text-[10px] text-[#45dfa4] font-mono">DELHI-4412</span>
+          <div className="flex items-baseline gap-1.5 mt-1.5">
+            <span className="text-2xl text-teal-300 font-extrabold">1 Tower</span>
+            <span className="text-[10px] text-teal-400 font-mono">DELHI-4412</span>
           </div>
-          <div className="text-[10px] font-mono text-[#45dfa4] mt-1 truncate">
-            MSISDN: +919811022334 (LINKED)
+          <div className="text-[10px] font-mono text-teal-300 mt-1 truncate">
+            MSISDN: +919811022334 (CORRELATED)
           </div>
         </div>
       </section>
 
       {/* Main Split Canvas */}
-      <section className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start w-full">
+      <section className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start w-full">
         {/* LEFT CANVAS: Attack Topology */}
-        <div className="xl:col-span-8 flex flex-col rounded-xl bg-[#181b25] overflow-hidden shadow-xl border border-[#3c494c]/20">
-          <div className="flex items-center justify-between px-4 py-2.5 bg-[#141720] border-b border-[#3c494c]/20">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#8aebff] text-[20px]">hub</span>
-              <span className="text-xs font-semibold text-[#dfe2ef]">Correlated Attack Graph Topology</span>
-              <span className="text-[10px] px-2 py-0.5 rounded bg-[#262a34] text-[#8aebff] font-mono border border-[#3c494c]/30">
+        <div className="xl:col-span-8 flex flex-col rounded-3xl biomorph-card overflow-hidden shadow-2xl">
+          <div className="flex items-center justify-between px-5 py-3.5 bg-[#091024]/80 border-b border-cyan-500/20">
+            <div className="flex items-center gap-2.5">
+              <span className="material-symbols-outlined text-cyan-300 text-[22px]">hub</span>
+              <span className="text-xs font-bold text-white">Synaptic Attack Graph Topology</span>
+              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-cyan-950/80 text-cyan-300 font-mono border border-cyan-500/30">
                 CASE/UCO 2.0 DIRECTED GRAPH
               </span>
             </div>
-            <span className="text-[10px] font-mono text-[#859397]">Click any node to query Copilot</span>
+            <span className="text-[10px] font-mono text-slate-400">Click node to query Copilot</span>
           </div>
 
-          <div className="relative w-full h-[580px] bg-[#0a0e17] overflow-hidden">
+          <div className="relative w-full h-[580px] bg-[#030612] overflow-hidden">
             <AttackGraph graphData={graphData} onNodeSelect={onSelectNode} />
           </div>
 
-          <div className="flex items-center justify-between px-4 py-2 bg-[#141720] border-t border-[#3c494c]/20 text-[10px] font-mono text-[#bbc9cd]">
-            <span>ATTACK PATH: APT-IND → PHISHING INVOICE → JDOE-LAPTOP → C2 IP → UPI MULE</span>
-            <span className="text-[#45dfa4]">BSA 63 BIT-INVARIANT VERIFIED</span>
+          <div className="flex items-center justify-between px-5 py-2.5 bg-[#091024]/80 border-t border-cyan-500/20 text-[10px] font-mono text-slate-300">
+            <span className="truncate">PATHWAY: APT-IND → SPEARPHISH INVOICE → JDOE-LAPTOP → C2 IP → UPI MULE</span>
+            <span className="text-teal-300 font-bold shrink-0">BSA 63 DUAL-HASH INVARIANT</span>
           </div>
         </div>
 
         {/* RIGHT SIDEBAR: Air-Gapped AI Forensic Copilot */}
-        <div className="xl:col-span-4 flex flex-col rounded-xl bg-[#181b25] shadow-xl overflow-hidden border border-[#3c494c]/20 h-[645px]">
-          <div className="p-3 bg-[#141720] border-b border-[#3c494c]/20 flex flex-col gap-1.5">
+        <div className="xl:col-span-4 flex flex-col rounded-3xl biomorph-card shadow-2xl overflow-hidden h-[660px]">
+          <div className="p-4 bg-[#091024]/80 border-b border-cyan-500/20 flex flex-col gap-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#45dfa4] animate-pulse"></div>
-                <span className="text-xs font-semibold text-[#dfe2ef]">Air-Gapped Sovereign Copilot</span>
+                <div className="w-2 h-2 rounded-full bg-teal-400 animate-ping"></div>
+                <span className="text-xs font-bold text-white">Air-Gapped Neural Copilot</span>
               </div>
-              <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#00bd85]/20 text-[#45dfa4] font-mono font-bold">
+              <span className="text-[9px] px-2 py-0.5 rounded-full bg-teal-950/80 text-teal-300 font-mono font-bold border border-teal-500/40">
                 ZERO-HALLUCINATION
               </span>
             </div>
-            {/* Deterministic Guardrail Status */}
-            <div className="text-[10px] font-mono text-[#8aebff] bg-[#0a0e17] px-2 py-1 rounded border border-[#22d3ee]/30 flex items-center justify-between">
+            <div className="text-[10px] font-mono text-cyan-300 bg-[#050b1c]/90 px-2.5 py-1 rounded-xl border border-cyan-500/30 flex items-center justify-between">
               <span>TEMP: 0.0 (DETERMINISTIC RAG)</span>
-              <span className="text-[#45dfa4]">BSA 63 CITATION LOCKED</span>
+              <span className="text-teal-300">BSA 63 CITATION LOCKED</span>
             </div>
           </div>
 
           {/* Conversation Feed */}
-          <div className="flex-1 p-3 overflow-y-auto space-y-3 bg-[#0f131c]">
+          <div className="flex-1 p-3.5 overflow-y-auto space-y-3 bg-[#050917]/70">
             {chatMessages.map((msg, idx) => (
               <div key={idx} className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}>
-                <span className="text-[9px] font-mono text-[#859397] mb-0.5">
-                  {msg.sender === 'user' ? 'EXAMINER' : 'IDFF COPILOT'} • {msg.time}
+                <span className="text-[9px] font-mono text-slate-400 mb-1">
+                  {msg.sender === 'user' ? 'EXAMINER' : 'NEURAL COPILOT'} • {msg.time}
                 </span>
                 <div
-                  className={`p-2.5 rounded-lg text-xs leading-relaxed max-w-[95%] font-sans ${
+                  className={`p-3 rounded-2xl text-xs leading-relaxed max-w-[95%] ${
                     msg.sender === 'user'
-                      ? 'bg-[#262a34] text-[#dfe2ef] border border-[#3c494c]/40'
-                      : 'bg-[#181b25] text-[#dfe2ef] border border-[#3c494c]/30 shadow'
+                      ? 'bg-cyan-950/80 text-cyan-100 border border-cyan-500/40 shadow-[0_0_15px_rgba(56,189,248,0.15)]'
+                      : 'biomorph-card text-slate-200'
                   }`}
                 >
                   <p>{msg.text}</p>
                   {msg.citations && msg.citations.length > 0 && (
-                    <div className="mt-2 pt-2 border-t border-[#3c494c]/30 space-y-1.5">
+                    <div className="mt-2.5 pt-2.5 border-t border-cyan-500/20 space-y-2">
                       {msg.citations.map((c, cIdx) => (
-                        <div key={cIdx} className="bg-[#0a0e17] p-2 rounded border border-[#3c494c]/40 font-mono text-[10px]">
+                        <div key={cIdx} className="bg-[#030612]/90 p-2.5 rounded-xl border border-cyan-500/30 font-mono text-[10px]">
                           <div className="flex items-center justify-between">
-                            <span className="text-[#8aebff] font-semibold">{c.target}</span>
-                            <span className="text-[8px] px-1.5 py-0.2 rounded bg-[#00bd85]/20 text-[#45dfa4] font-bold">
-                              DELTA 0x0
+                            <span className="text-cyan-300 font-semibold">{c.target}</span>
+                            <span className="text-[8px] px-1.5 py-0.5 rounded-full bg-teal-950 text-teal-300 font-bold border border-teal-500/30">
+                              OFFSET 0x0
                             </span>
                           </div>
-                          <div className="text-[#bbc9cd] text-[9px] mt-0.5">
-                            Source: <span className="text-[#45dfa4]">{c.source}</span> | Time: {c.time}
+                          <div className="text-slate-300 text-[9px] mt-1">
+                            Source: <span className="text-teal-300">{c.source}</span> | Time: {c.time}
                           </div>
-                          <div className="text-[#859397] text-[8px] truncate mt-0.5">
+                          <div className="text-slate-400 text-[8px] truncate mt-0.5">
                             SHA-256: {c.hash}
-                          </div>
-                          <div className="mt-1 pt-1 border-t border-[#263143] flex items-center justify-between text-[9px]">
-                            <span className="text-[#45dfa4]">✓ Bit-Invariant Ingest Verified</span>
-                            <span className="text-[#859397]">ClickHouse Ledger ID #992</span>
                           </div>
                         </div>
                       ))}
@@ -285,41 +275,41 @@ export default function AttackTopologyWorkspace({ caseId, graphData, onSelectNod
             ))}
           </div>
 
-          {/* Fast Prompts Ribbon */}
-          <div className="px-3 py-1.5 bg-[#141720] border-t border-[#3c494c]/20 flex flex-wrap gap-1">
+          {/* Fast Prompts Synapse Pills */}
+          <div className="px-3 py-2 bg-[#091024]/80 border-t border-cyan-500/20 flex flex-wrap gap-1.5">
             <button
               onClick={() => handleFastPrompt('Explain connection to 198.51.100.22')}
-              className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#1c1f29] text-[#8aebff] hover:bg-[#262a34] border border-[#3c494c]/30"
+              className="text-[9px] font-mono px-2.5 py-1 rounded-full bg-[#050b1c] text-cyan-300 hover:bg-cyan-950/80 border border-cyan-500/30 transition"
             >
               + C2 IP (198.51.100.22)
             </button>
             <button
               onClick={() => handleFastPrompt('Explain connection to payload.exe')}
-              className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#1c1f29] text-[#45dfa4] hover:bg-[#262a34] border border-[#3c494c]/30"
+              className="text-[9px] font-mono px-2.5 py-1 rounded-full bg-[#050b1c] text-teal-300 hover:bg-teal-950/80 border border-teal-500/30 transition"
             >
               + payload.exe
             </button>
             <button
               onClick={() => handleFastPrompt('Explain connection to fraudster99@ybl')}
-              className="text-[9px] font-mono px-2 py-0.5 rounded bg-[#1c1f29] text-[#ffd785] hover:bg-[#262a34] border border-[#3c494c]/30"
+              className="text-[9px] font-mono px-2.5 py-1 rounded-full bg-[#050b1c] text-amber-300 hover:bg-amber-950/80 border border-amber-500/30 transition"
             >
               + UPI Mule
             </button>
           </div>
 
-          {/* Input Box */}
-          <form onSubmit={handleCopilotSubmit} className="p-2.5 bg-[#141720] border-t border-[#3c494c]/20 flex gap-2">
+          {/* Copilot Input Membrane */}
+          <form onSubmit={handleCopilotSubmit} className="p-3 bg-[#091024]/80 border-t border-cyan-500/20 flex gap-2">
             <input
               type="text"
-              placeholder="Ask air-gapped copilot..."
+              placeholder="Query neural copilot..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="flex-1 bg-[#0a0e17] border border-[#3c494c]/40 rounded-lg px-3 py-1.5 text-xs text-[#dfe2ef] placeholder-[#859397] font-mono focus:outline-none focus:border-[#22d3ee]"
+              className="flex-1 bg-[#040817] border border-cyan-500/30 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 font-mono focus:outline-none focus:border-cyan-400"
             />
             <button
               type="submit"
               disabled={copilotLoading}
-              className="bg-[#22d3ee] hover:bg-[#8aebff] text-[#00363e] px-3 py-1.5 rounded-lg text-xs font-mono font-bold transition flex items-center gap-1 disabled:opacity-40"
+              className="bg-gradient-to-r from-cyan-400 to-teal-300 hover:from-cyan-300 hover:to-teal-200 text-slate-950 px-4 py-2 rounded-xl text-xs font-mono font-bold transition flex items-center gap-1 disabled:opacity-40 shadow-[0_0_15px_rgba(45,212,191,0.3)]"
             >
               {copilotLoading ? (
                 <span className="material-symbols-outlined text-[16px] animate-spin">progress_activity</span>

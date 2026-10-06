@@ -39,52 +39,54 @@ export default function SuperTimelineWorkspace({ caseId }: Props) {
   const getSourceBadge = (source: string) => {
     switch (source) {
       case 'NETWORK_PCAP':
-        return 'bg-[#22d3ee]/10 text-[#8aebff] border-[#22d3ee]/40';
+        return 'bg-cyan-950/80 text-cyan-300 border-cyan-400/40 shadow-[0_0_8px_rgba(56,189,248,0.2)]';
       case 'WINDOWS_EVTX':
-        return 'bg-[#00bd85]/10 text-[#45dfa4] border-[#00bd85]/40';
+        return 'bg-teal-950/80 text-teal-300 border-teal-400/40 shadow-[0_0_8px_rgba(45,212,191,0.2)]';
       case 'FINANCIAL_UPI':
-        return 'bg-[#ffd785]/10 text-[#ffd785] border-[#ffd785]/40';
+        return 'bg-amber-950/80 text-amber-300 border-amber-400/40 shadow-[0_0_8px_rgba(245,158,11,0.2)]';
       case 'TELECOM_CDR':
-        return 'bg-[#ffb4ab]/10 text-[#ffb4ab] border-[#ffb4ab]/40';
+        return 'bg-purple-950/80 text-purple-300 border-purple-400/40 shadow-[0_0_8px_rgba(168,85,247,0.2)]';
       case 'LINUX_AUTH':
-        return 'bg-purple-500/10 text-purple-300 border-purple-500/40';
+        return 'bg-rose-950/80 text-rose-300 border-rose-400/40 shadow-[0_0_8px_rgba(244,63,94,0.2)]';
       default:
-        return 'bg-[#1c1f29] text-[#bbc9cd] border-[#3c494c]';
+        return 'bg-slate-900 text-slate-300 border-slate-700';
     }
   };
 
   return (
-    <div className="flex flex-col gap-4 py-2 animate-in fade-in duration-300">
-      {/* Top Banner */}
-      <div className="bg-[#181b25] p-4 rounded-xl border border-[#3c494c]/20 flex flex-wrap items-center justify-between gap-3 shadow-md">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[#262a34] flex items-center justify-center text-[#8aebff]">
-            <span className="material-symbols-outlined text-[20px]">reorder</span>
+    <div className="flex flex-col gap-5 py-2 animate-in fade-in duration-300">
+      {/* Top Biomorphic Banner */}
+      <div className="biomorph-card p-5 rounded-3xl flex flex-wrap items-center justify-between gap-4 shadow-xl">
+        <div className="flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-2xl bg-cyan-950/80 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shadow-[0_0_15px_rgba(56,189,248,0.3)]">
+            <span className="material-symbols-outlined text-[24px]">reorder</span>
           </div>
           <div>
-            <h2 className="text-sm font-semibold text-[#dfe2ef]">Unified Cross-Source Forensic Super-Timeline</h2>
-            <p className="text-xs text-[#bbc9cd] font-mono">
-              Chronologically synchronized playback across PCAP, EVTX, UPI payments, Telecom CDR, and Linux auth logs.
+            <h2 className="text-base font-bold text-white flex items-center gap-2">
+              Unified Chrono-Synaptic Forensic Super-Timeline
+            </h2>
+            <p className="text-xs text-slate-300 font-mono mt-0.5">
+              Microsecond chronological replay across PCAP flows, EVTX telemetry, UPI ledgers, and DoT CDR towers.
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 font-mono text-xs">
-          <span className="px-2.5 py-1 rounded bg-[#0a0e17] text-[#45dfa4] border border-[#3c494c]/30 flex items-center gap-1">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#45dfa4]"></span>
-            CHRONO SYNC: 100% BIT-INVARIANT
+        <div className="flex items-center gap-2.5 font-mono text-xs">
+          <span className="px-3 py-1 rounded-full bg-[#050b1c] text-teal-300 border border-teal-500/40 flex items-center gap-1.5 shadow-[0_0_10px_rgba(45,212,191,0.2)]">
+            <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-ping"></span>
+            CLICKHOUSE OLAP: BIT-INVARIANT
           </span>
-          <span className="px-2.5 py-1 rounded bg-[#262a34] text-[#8aebff]">
+          <span className="px-3 py-1 rounded-full bg-cyan-950/80 text-cyan-300 border border-cyan-400/30 font-bold">
             {filteredEvents.length} VERIFIED EVENTS
           </span>
         </div>
       </div>
 
-      {/* Filter Ribbon & Histogram Scrubber */}
-      <div className="bg-[#181b25] p-3 rounded-xl border border-[#3c494c]/20 flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {/* Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5">
+      {/* Filter Ribbon & Waveform Activity Scrubber */}
+      <div className="biomorph-card p-4 rounded-3xl flex flex-col gap-4 shadow-xl">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          {/* Synapse Filter Pills */}
+          <div className="flex flex-wrap items-center gap-2">
             {[
               { id: 'ALL', label: 'ALL SOURCES' },
               { id: 'NETWORK_PCAP', label: 'NETWORK_PCAP' },
@@ -96,10 +98,10 @@ export default function SuperTimelineWorkspace({ caseId }: Props) {
               <button
                 key={f.id}
                 onClick={() => setSelectedFilter(f.id)}
-                className={`px-2.5 py-1 rounded text-[11px] font-mono transition-all border ${
+                className={`px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-300 border ${
                   selectedFilter === f.id
-                    ? 'bg-[#22d3ee]/20 text-[#8aebff] border-[#22d3ee] font-bold'
-                    : 'bg-[#0a0e17] text-[#bbc9cd] border-[#3c494c]/40 hover:bg-[#1c1f29]'
+                    ? 'bg-gradient-to-r from-cyan-400 to-teal-300 text-slate-950 font-bold border-transparent shadow-[0_0_15px_rgba(45,212,191,0.4)] scale-105'
+                    : 'bg-[#040817] text-slate-400 border-slate-800 hover:text-cyan-300 hover:border-cyan-500/40'
                 }`}
               >
                 {f.label}
@@ -111,93 +113,85 @@ export default function SuperTimelineWorkspace({ caseId }: Props) {
           <div className="relative">
             <input
               type="text"
-              placeholder="Search actor, target, hash, action..."
+              placeholder="Filter actor, target, hash, action..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="bg-[#0a0e17] border border-[#3c494c]/50 rounded-lg px-3 py-1 text-xs font-mono text-[#dfe2ef] placeholder-[#859397] w-64 focus:outline-none focus:border-[#22d3ee]"
+              className="bg-[#040817] border border-cyan-500/30 rounded-2xl px-4 py-1.5 text-xs font-mono text-white placeholder-slate-500 w-72 focus:outline-none focus:border-cyan-400 shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
             />
           </div>
         </div>
 
-        {/* Tactical Histogram Bar */}
-        <div className="bg-[#0a0e17] p-2 rounded-lg border border-[#3c494c]/30 flex flex-col gap-1 font-mono text-[10px]">
-          <div className="flex justify-between text-[#859397]">
-            <span>INCIDENT INGRESS (T-60m)</span>
-            <span className="text-[#ffd785] font-bold flex items-center gap-1">
-              <span className="material-symbols-outlined text-[12px]">warning</span>
-              CONCURRENT INCIDENT BURST DETECTED (18:14 - 18:55 UTC)
+        {/* Bio-Waveform Scrubber */}
+        <div className="bg-[#040817] p-3 rounded-2xl border border-cyan-500/20 flex flex-col gap-2 font-mono text-[10px]">
+          <div className="flex justify-between text-slate-400">
+            <span>BURST INGRESS (18:14:00 UTC)</span>
+            <span className="text-amber-300 font-bold flex items-center gap-1.5">
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              TEMPORAL INCIDENT SPIKE (DELTA: 173s)
             </span>
-            <span>EXFILTRATION RESOLVED (T+0m)</span>
+            <span>EXFILTRATION PERSISTENCE (18:55:00 UTC)</span>
           </div>
 
-          <div className="w-full h-8 flex items-end gap-1 px-1">
-            <div className="h-2 w-3 bg-[#8aebff]/30 rounded-t"></div>
-            <div className="h-3 w-3 bg-[#8aebff]/40 rounded-t"></div>
-            <div className="h-6 w-4 bg-[#ffd785]/80 rounded-t"></div>
-            <div className="h-7 w-4 bg-[#8aebff] rounded-t"></div>
-            <div className="h-8 w-5 bg-[#45dfa4] rounded-t"></div>
-            <div className="h-5 w-4 bg-[#ffb4ab] rounded-t"></div>
-            <div className="h-2 w-3 bg-[#8aebff]/30 rounded-t"></div>
-            <div className="flex-1 border-b border-[#3c494c]/50 h-0.5 self-end"></div>
+          <div className="w-full h-9 flex items-end gap-1.5 px-2">
+            <div className="h-2 w-full bg-cyan-950/60 hover:bg-cyan-400 transition-all rounded-t"></div>
+            <div className="h-3 w-full bg-cyan-950/80 hover:bg-cyan-400 transition-all rounded-t"></div>
+            <div className="h-6 w-full bg-teal-800/80 hover:bg-teal-400 transition-all rounded-t"></div>
+            <div className="h-8 w-full bg-amber-500/90 hover:bg-amber-300 transition-all rounded-t shadow-[0_0_10px_#f59e0b]"></div>
+            <div className="h-9 w-full bg-rose-500 hover:bg-rose-400 transition-all rounded-t shadow-[0_0_12px_#f43f5e]"></div>
+            <div className="h-5 w-full bg-purple-700/80 hover:bg-purple-400 transition-all rounded-t"></div>
+            <div className="h-2 w-full bg-cyan-950/60 hover:bg-cyan-400 transition-all rounded-t"></div>
           </div>
         </div>
       </div>
 
-      {/* Events Feed Table */}
-      <div className="bg-[#181b25] p-4 rounded-xl border border-[#3c494c]/20 flex flex-col gap-2 shadow-lg">
-        <div className="w-full overflow-x-auto">
-          <table className="w-full text-left border-collapse font-mono text-xs">
+      {/* Main Chronological Stream Membrane */}
+      <div className="biomorph-card rounded-3xl overflow-hidden shadow-2xl">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left font-mono text-xs">
             <thead>
-              <tr className="bg-[#262a34] text-[#bbc9cd] text-[10px] uppercase">
-                <th className="py-2.5 px-3">Timestamp (UTC)</th>
-                <th className="py-2.5 px-3">Source Vector</th>
-                <th className="py-2.5 px-3">Action & Category</th>
-                <th className="py-2.5 px-3">Actor → Target Artifact</th>
-                <th className="py-2.5 px-3">SHA-256 Digest</th>
-                <th className="py-2.5 px-3 text-right">Integrity</th>
+              <tr className="bg-[#091024]/80 border-b border-cyan-500/20 text-slate-400 text-[10px] uppercase">
+                <th className="py-3 px-4">Timestamp (UTC)</th>
+                <th className="py-3 px-4">Telemetry Source</th>
+                <th className="py-3 px-4">Actor</th>
+                <th className="py-3 px-4">Action</th>
+                <th className="py-3 px-4">Target Entity</th>
+                <th className="py-3 px-4">SHA-256 Digest</th>
+                <th className="py-3 px-4 text-right">Integrity</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#3c494c]/20 text-[#dfe2ef]">
+            <tbody className="divide-y divide-slate-800/40 text-slate-300">
               {loading ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-[#859397]">
-                    Loading verified timeline from ClickHouse engine...
+                  <td colSpan={7} className="py-8 text-center text-slate-400">
+                    <span className="material-symbols-outlined animate-spin text-cyan-400 mr-2 text-[20px]">
+                      progress_activity
+                    </span>
+                    Replaying ClickHouse forensic timeline...
                   </td>
                 </tr>
               ) : filteredEvents.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-8 text-center text-[#859397]">
-                    No forensic events match the selected criteria.
+                  <td colSpan={7} className="py-8 text-center text-slate-400">
+                    No forensic events match current query.
                   </td>
                 </tr>
               ) : (
                 filteredEvents.map((ev, idx) => (
-                  <tr key={idx} className="hover:bg-[#1c1f29] transition-colors">
-                    <td className="py-3 px-3 text-[11px] text-[#bbc9cd] whitespace-nowrap">
-                      {ev.timestamp.replace('T', ' ').replace('Z', '')}
-                    </td>
-                    <td className="py-3 px-3">
-                      <span className={`px-2 py-0.5 rounded text-[9px] font-bold border ${getSourceBadge(ev.source_type)}`}>
+                  <tr key={idx} className="hover:bg-cyan-950/20 transition-all duration-200">
+                    <td className="py-3 px-4 text-cyan-300 font-semibold">{ev.timestamp}</td>
+                    <td className="py-3 px-4">
+                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] border ${getSourceBadge(ev.source_type)}`}>
                         {ev.source_type}
                       </span>
                     </td>
-                    <td className="py-3 px-3">
-                      <div className="font-bold text-[#8aebff]">{ev.action}</div>
-                      <div className="text-[9px] text-[#859397]">[{ev.category}]</div>
-                    </td>
-                    <td className="py-3 px-3 font-sans">
-                      <div className="text-xs text-[#dfe2ef]">
-                        <strong className="text-[#8aebff] font-mono">{ev.actor}</strong> → <span className="text-[#ffd785] font-mono">{ev.target}</span>
-                      </div>
-                      <div className="text-[10px] text-[#859397] font-mono">Host: {ev.host_id}</div>
-                    </td>
-                    <td className="py-3 px-3 text-[10px] text-[#859397] select-all truncate max-w-xs">
+                    <td className="py-3 px-4 text-white font-medium">{ev.actor}</td>
+                    <td className="py-3 px-4 text-teal-300">{ev.action}</td>
+                    <td className="py-3 px-4 text-slate-200">{ev.target}</td>
+                    <td className="py-3 px-4 text-slate-400 font-mono text-[10px] truncate max-w-[140px]">
                       {ev.sha256}
                     </td>
-                    <td className="py-3 px-3 text-right whitespace-nowrap">
-                      <span className="px-2 py-0.5 rounded bg-[#00bd85]/10 text-[#45dfa4] text-[9px] font-bold border border-[#00bd85]/30">
-                        VERIFIED INVARIANT
-                      </span>
+                    <td className="py-3 px-4 text-right text-teal-400 font-bold">
+                      VERIFIED
                     </td>
                   </tr>
                 ))

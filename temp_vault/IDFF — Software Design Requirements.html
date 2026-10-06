@@ -1,0 +1,367 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}</style><style>:root{color-scheme:light dark;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}}:root[data-theme="dark"]{color-scheme:dark;--md-bg:#0d0d0d;--md-text:rgba(255,255,255,.85);--md-muted:rgba(255,255,255,.6);--md-fill:rgba(255,255,255,.06);--md-fill-strong:rgba(255,255,255,.09);--md-rule:rgba(255,255,255,.14);--md-rule-strong:rgba(255,255,255,.22);--md-link:hsl(210 100% 72%)}:root[data-theme="light"]{color-scheme:light}@media print{:root,:root[data-theme="dark"]{color-scheme:light;--md-bg:#fff;--md-text:rgba(0,0,0,.8);--md-muted:rgba(0,0,0,.6);--md-fill:rgba(0,0,0,.04);--md-fill-strong:rgba(0,0,0,.06);--md-rule:rgba(0,0,0,.1);--md-rule-strong:rgba(0,0,0,.16);--md-link:hsl(210 100% 45%)}}body{background:var(--md-bg);color:var(--md-text);max-width:720px;margin:0 auto;padding:32px;display:flex;flex-direction:column;gap:10px;font:14px/1.55 -apple-system,BlinkMacSystemFont,'SF Pro','Segoe UI',sans-serif;overflow-wrap:break-word}body>:first-child{margin-top:0}h1,h2,h3,h4,h5,h6{margin:6px 0 0;line-height:1.25;font-weight:600;text-wrap:balance}h1{font-size:1.35em}h2{font-size:1.15em;color:var(--md-muted)}h3,h4,h5,h6{font-size:1em}p,ul,ol,blockquote,table,pre,hr{margin:0}strong{font-weight:600}a{color:var(--md-link);text-decoration:none}a:hover{text-decoration:underline}ul,ol{display:flex;flex-direction:column;gap:6px;padding-left:22px}ul{list-style:disc}ol{list-style:decimal}:is(li,td,th)>*+:is(p,ul,ol,blockquote){margin-top:6px}blockquote{display:flex;flex-direction:column;gap:10px;border-left:2px solid var(--md-rule);padding-left:10px;color:var(--md-muted)}:not(pre)>code{background:var(--md-fill);padding:1px 3px;border-radius:4px;font:.92em 'SF Mono',ui-monospace,Menlo,Consolas,monospace}a>code{background:none;color:inherit}pre{background:var(--md-fill);padding:10px 12px;border-radius:6px;overflow-x:auto;font:12px/1.5 'SF Mono',ui-monospace,Menlo,Consolas,monospace;margin-block:4px}pre code{background:none;padding:0;font:inherit}table{width:100%;border-collapse:separate;border-spacing:2px;font:inherit}th,td{padding:6px 8px;border-radius:3px;text-align:left;vertical-align:top}th{background:var(--md-fill-strong);font-weight:600}td{background:var(--md-fill)}:is(th,td) :not(pre)>code{background:transparent}hr{border:0;border-top:1px solid var(--md-rule-strong);margin-block:10px}img{max-width:100%;height:auto;border-radius:4px}</style>
+</head><body>
+<h1>IDFF — Software Design Requirements</h1>
+<p><strong>Indigenous Digital Forensics Framework: an AI-powered platform to collect, analyse, authenticate and correlate digital evidence</strong></p>
+<p>Version 1.0 (draft)</p>
+<hr>
+<h2>1. Introduction</h2>
+<h3>1.1 Purpose</h3>
+<p>This document defines the requirements for IDFF, an AI-assisted digital forensics investigation framework. It lists the functional features, non-functional requirements, architecture, and constraints that the design and development teams must satisfy.</p>
+<h3>1.2 Problem Statement</h3>
+<p>Investigators face large volumes of heterogeneous digital evidence (disks, mobile phones, cloud data, network traffic, logs, media files). Manual analysis is slow, error-prone, and hard to defend in court. Evidence can be tampered with, fabricated (including deepfakes), or scattered across sources that are never linked together.</p>
+<h3>1.3 Objectives</h3>
+<ol>
+<li>Automate evidence collection and triage across multiple sources.</li>
+<li>Verify the integrity and origin of every piece of evidence.</li>
+<li>Detect fraud, manipulation, and synthetic media.</li>
+<li>Correlate evidence from different sources into one case view.</li>
+<li>Reconstruct incidents as an explainable, timestamped timeline.</li>
+<li>Preserve a legally defensible chain of custody and produce court-ready reports.</li>
+<li>Be indigenous: built locally, deployable on-premises or air-gapped, aligned with Indian law and standards.</li>
+</ol>
+<h3>1.4 Scope</h3>
+<p><strong>In scope:</strong> acquisition, parsing, AI analysis, authentication, correlation, reconstruction, reporting, case management, audit.
+<strong>Out of scope (v1):</strong> live offensive tooling, hardware write-blockers, legal advice.</p>
+<h3>1.5 Users</h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Investigator / Analyst</td>
+<td>Ingest, search, analyse, build timelines</td>
+</tr>
+<tr>
+<td>Case Lead / Supervisor</td>
+<td>Assign, review, approve, sign off</td>
+</tr>
+<tr>
+<td>Forensic Examiner</td>
+<td>Verify integrity, validate AI findings</td>
+</tr>
+<tr>
+<td>Legal / Prosecutor</td>
+<td>Court-ready reports, custody records</td>
+</tr>
+<tr>
+<td>Administrator</td>
+<td>Users, policies, models, system health</td>
+</tr>
+<tr>
+<td>Auditor</td>
+<td>Read-only access to logs</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. Complete Feature List</h2>
+<h3>F1. Evidence Collection and Ingestion</h3>
+<ul>
+<li>F1.1 Disk image import (E01, dd/raw, AFF, VMDK, VHD)</li>
+<li>F1.2 Logical file and folder collection</li>
+<li>F1.3 Mobile data import (Android and iOS backups, app databases)</li>
+<li>F1.4 Memory dump import (RAM captures)</li>
+<li>F1.5 Network capture import (PCAP, NetFlow)</li>
+<li>F1.6 Log ingestion (Windows event logs, syslog, web server, firewall, auth logs)</li>
+<li>F1.7 Email import (PST, OST, MBOX, EML)</li>
+<li>F1.8 Cloud and SaaS evidence connectors (Drive, mail, storage, social) via lawful-access APIs or exports</li>
+<li>F1.9 Browser artifact collection (history, cache, cookies, downloads)</li>
+<li>F1.10 Chat and messaging data import (WhatsApp, Telegram, SMS, call logs)</li>
+<li>F1.11 Media import (images, video, audio, documents)</li>
+<li>F1.12 IoT, CCTV, and vehicle data import</li>
+<li>F1.13 Lightweight collection agent for live triage</li>
+<li>F1.14 Bulk and resumable upload with progress tracking</li>
+<li>F1.15 Automatic file-type detection and format identification</li>
+<li>F1.16 Hashing at ingest (SHA-256 plus MD5)</li>
+<li>F1.17 Evidence tagging and labelling at intake</li>
+</ul>
+<h3>F2. Evidence Integrity and Chain of Custody</h3>
+<ul>
+<li>F2.1 Cryptographic hashing and re-verification on demand</li>
+<li>F2.2 Read-only, immutable evidence storage (WORM)</li>
+<li>F2.3 Tamper-evident hash chain / Merkle tree over evidence</li>
+<li>F2.4 Digital signatures and trusted timestamps on every evidence record</li>
+<li>F2.5 Automatic chain-of-custody log (who, what, when, from where)</li>
+<li>F2.6 Evidence transfer and handover records</li>
+<li>F2.7 Optional blockchain or ledger anchoring of hashes</li>
+<li>F2.8 Evidence versioning (original is never modified; derivatives are linked)</li>
+<li>F2.9 Integrity alerts when a hash mismatch is detected</li>
+<li>F2.10 Legal hold and retention policies</li>
+</ul>
+<h3>F3. Parsing and Artifact Extraction</h3>
+<ul>
+<li>F3.1 File system parsing (NTFS, ext4, APFS, FAT, exFAT)</li>
+<li>F3.2 Deleted file recovery and file carving</li>
+<li>F3.3 Registry, prefetch, shellbags, jump list, and event artifact parsers</li>
+<li>F3.4 Metadata extraction (EXIF, document properties, file system timestamps)</li>
+<li>F3.5 Embedded and hidden data detection (steganography, alternate data streams, slack space)</li>
+<li>F3.6 Archive and container unpacking (ZIP, RAR, 7z, nested)</li>
+<li>F3.7 Encrypted file and password-protected container detection</li>
+<li>F3.8 Known-file filtering (NSRL-style whitelists, known-bad hash sets)</li>
+<li>F3.9 OCR for scanned documents and images</li>
+<li>F3.10 Speech-to-text for audio and video (multilingual, including Indian languages)</li>
+<li>F3.11 Extensible plugin system for new parsers</li>
+</ul>
+<h3>F4. AI-Powered Analysis</h3>
+<ul>
+<li>F4.1 Automated evidence triage and relevance ranking</li>
+<li>F4.2 Pattern detection across files, logs, and communications</li>
+<li>F4.3 Anomaly detection (behavioural, temporal, network, user activity)</li>
+<li>F4.4 Malware and suspicious binary classification</li>
+<li>F4.5 Entity extraction (people, phone numbers, emails, IPs, accounts, wallets, locations, organisations)</li>
+<li>F4.6 Natural-language and semantic search across all evidence</li>
+<li>F4.7 Conversational investigator assistant (ask questions about a case, with source citations)</li>
+<li>F4.8 Multilingual text analysis and translation (English, Hindi, regional languages)</li>
+<li>F4.9 Communication analysis (topic, sentiment, intent, threat or coercion cues)</li>
+<li>F4.10 Image analysis (object, scene, face, logo, document classification)</li>
+<li>F4.11 Face and voice matching against investigator-supplied references (with consent controls and bias auditing)</li>
+<li>F4.12 Image similarity and near-duplicate detection</li>
+<li>F4.13 Auto-generated summaries of files, threads, and devices</li>
+<li>F4.14 Explainable AI: every finding shows its reasons, confidence score, and source evidence</li>
+<li>F4.15 Human-in-the-loop review: accept, reject, or correct AI findings, with feedback used to improve models</li>
+<li>F4.16 Model management (versioning, performance tracking, rollback)</li>
+</ul>
+<h3>F5. Evidence Authentication and Origin Verification</h3>
+<ul>
+<li>F5.1 Provenance tracking from source device to the platform</li>
+<li>F5.2 Metadata consistency checks (timestamps, device, software, GPS)</li>
+<li>F5.3 Timestamp tampering and clock-manipulation detection</li>
+<li>F5.4 Document forgery detection (edit traces, font, layout, signature inconsistencies)</li>
+<li>F5.5 Image manipulation detection (splicing, copy-move, ELA, noise inconsistencies)</li>
+<li>F5.6 Deepfake detection for video, audio, and images</li>
+<li>F5.7 AI-generated content detection (text and media)</li>
+<li>F5.8 Video integrity checks (frame drops, re-encoding, splices)</li>
+<li>F5.9 Audio authenticity checks (edits, splices, background noise inconsistency)</li>
+<li>F5.10 Email header and spoofing analysis (SPF, DKIM, DMARC, routing path)</li>
+<li>F5.11 Chat export authenticity checks (detect fabricated or edited screenshots and exports)</li>
+<li>F5.12 Digital signature and certificate validation</li>
+<li>F5.13 Source device attribution (camera sensor fingerprinting)</li>
+<li>F5.14 Authenticity score with a written explanation per item</li>
+</ul>
+<h3>F6. Fraud and Manipulation Detection</h3>
+<ul>
+<li>F6.1 Financial fraud pattern detection (transaction anomalies, layering, mule accounts)</li>
+<li>F6.2 Phishing, smishing, and fake website analysis</li>
+<li>F6.3 Identity fraud and document forgery indicators</li>
+<li>F6.4 Insider threat and data exfiltration indicators</li>
+<li>F6.5 Log tampering and anti-forensic detection (wiping, timestomping, log clearing)</li>
+<li>F6.6 Cryptocurrency wallet and transaction tracing</li>
+<li>F6.7 Fake account and bot network detection</li>
+<li>F6.8 Rule-based and ML-based detection with configurable rule sets</li>
+<li>F6.9 Mapping findings to MITRE ATT&amp;CK and Indian IT Act / BNS / BNSS offence categories</li>
+</ul>
+<h3>F7. Multi-Source Correlation</h3>
+<ul>
+<li>F7.1 Unified evidence data model across all sources</li>
+<li>F7.2 Cross-source entity resolution (the same person or device across phone, cloud, email, and logs)</li>
+<li>F7.3 Link and relationship graph (people, devices, accounts, IPs, locations, files)</li>
+<li>F7.4 Graph exploration with filters, expansion, and path finding</li>
+<li>F7.5 Cross-device and cross-case correlation</li>
+<li>F7.6 Time-aligned correlation with clock-skew and timezone normalisation</li>
+<li>F7.7 Geospatial correlation (GPS, cell tower, Wi-Fi, IP geolocation)</li>
+<li>F7.8 Communication network analysis (who contacted whom, clusters, key actors)</li>
+<li>F7.9 Indicator-of-compromise matching across sources</li>
+<li>F7.10 Threat intelligence feed integration</li>
+<li>F7.11 Duplicate and overlapping evidence detection</li>
+</ul>
+<h3>F8. Incident Reconstruction</h3>
+<ul>
+<li>F8.1 Automated unified timeline of events from all sources</li>
+<li>F8.2 Interactive timeline with zoom, filter, and pinning</li>
+<li>F8.3 Event sequencing and gap detection</li>
+<li>F8.4 Attack or incident path reconstruction (kill-chain view)</li>
+<li>F8.5 User activity reconstruction (logins, file access, USB use, web, app activity)</li>
+<li>F8.6 Map and movement replay</li>
+<li>F8.7 Hypothesis builder: investigators propose theories and the system scores support and contradiction from evidence</li>
+<li>F8.8 Auto-generated incident narrative with citations to evidence</li>
+<li>F8.9 &quot;What happened next/before&quot; suggestions</li>
+<li>F8.10 Visual reconstruction export (timeline, graph, map)</li>
+</ul>
+<h3>F9. Search, Review, and Investigation Workspace</h3>
+<ul>
+<li>F9.1 Full-text, keyword, regex, and metadata search</li>
+<li>F9.2 Saved searches and watchlists</li>
+<li>F9.3 Tagging, bookmarks, notes, and annotations</li>
+<li>F9.4 File viewers (hex, text, image, video, document, database, email, chat)</li>
+<li>F9.5 Side-by-side evidence comparison</li>
+<li>F9.6 Dashboards (case overview, evidence stats, findings, alerts)</li>
+<li>F9.7 Keyword and hash watchlist alerts</li>
+</ul>
+<h3>F10. Case Management and Collaboration</h3>
+<ul>
+<li>F10.1 Case creation, assignment, and status tracking</li>
+<li>F10.2 Role-based access control and per-case permissions</li>
+<li>F10.3 Multi-investigator collaboration with real-time notes</li>
+<li>F10.4 Task management and review/approval workflows</li>
+<li>F10.5 Comments and mentions</li>
+<li>F10.6 Secure case sharing with external agencies (expiring, watermarked)</li>
+<li>F10.7 Case templates and checklists (SOPs)</li>
+<li>F10.8 Case archival and closure</li>
+</ul>
+<h3>F11. Reporting and Court Readiness</h3>
+<ul>
+<li>F11.1 Auto-generated forensic reports (PDF, DOCX, HTML)</li>
+<li>F11.2 Customisable report templates</li>
+<li>F11.3 Executive and technical report versions</li>
+<li>F11.4 Evidence exhibits with hashes and custody trail embedded</li>
+<li>F11.5 Certificate of authenticity generation (Section 63 BSA / Section 65B-style certificate support)</li>
+<li>F11.6 Findings with confidence scores and explainability appendix</li>
+<li>F11.7 Export of timeline, graph, and evidence lists (CSV, JSON, STIX)</li>
+<li>F11.8 Standards-based case export (CASE / UCO format)</li>
+<li>F11.9 Report review and digital sign-off</li>
+</ul>
+<h3>F12. Security, Privacy, and Audit</h3>
+<ul>
+<li>F12.1 Multi-factor authentication and SSO</li>
+<li>F12.2 Encryption at rest and in transit</li>
+<li>F12.3 Complete audit logging of every user and system action (tamper-proof)</li>
+<li>F12.4 Data minimisation and redaction tools (mask personal data)</li>
+<li>F12.5 Privacy and consent controls for biometric analysis</li>
+<li>F12.6 Secrets and key management</li>
+<li>F12.7 Session controls and IP restrictions</li>
+<li>F12.8 Compliance mapping (IT Act, DPDP Act, ISO/IEC 27037, 27041, 27042, 27043)</li>
+</ul>
+<h3>F13. Administration and Platform</h3>
+<ul>
+<li>F13.1 User, role, and group management</li>
+<li>F13.2 System health, job queue, and resource monitoring</li>
+<li>F13.3 Distributed processing with job scheduling and prioritisation</li>
+<li>F13.4 On-premises, air-gapped, and private-cloud deployment</li>
+<li>F13.5 Backup, restore, and disaster recovery</li>
+<li>F13.6 REST API and SDK for integration with SIEM, CCTNS, and other tools</li>
+<li>F13.7 Plugin and model marketplace (internal)</li>
+<li>F13.8 Multilingual UI (English plus Hindi, extendable)</li>
+<li>F13.9 Configuration, licensing, and update management</li>
+</ul>
+<hr>
+<h2>3. Non-Functional Requirements</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Performance</td>
+<td>Ingest and index multi-terabyte images; process in parallel; first triage results within minutes</td>
+</tr>
+<tr>
+<td>Scalability</td>
+<td>Horizontal scaling of workers; cases of 10+ TB and millions of artifacts</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>99.5% uptime target; resumable jobs; no evidence loss on failure</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Zero-trust access, encryption, hardened deployment, regular pen-testing</td>
+</tr>
+<tr>
+<td>Integrity</td>
+<td>Evidence never altered; all derivatives traceable to the original</td>
+</tr>
+<tr>
+<td>Explainability</td>
+<td>All AI outputs carry confidence, rationale, and source links</td>
+</tr>
+<tr>
+<td>Accuracy</td>
+<td>Published precision and recall per model; bias and drift monitoring</td>
+</tr>
+<tr>
+<td>Usability</td>
+<td>Learnable by a trained investigator in under a day; keyboard shortcuts; accessible UI</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Runs on Linux servers; browser-based client</td>
+</tr>
+<tr>
+<td>Legal</td>
+<td>Outputs admissible-ready; documentation of methods and tool validation</td>
+</tr>
+<tr>
+<td>Maintainability</td>
+<td>Modular services, documented APIs, automated tests</td>
+</tr>
+<tr>
+<td>Offline capability</td>
+<td>Fully functional without internet</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. System Architecture (High Level)</h2>
+<ol>
+<li><strong>Presentation layer:</strong> web UI (dashboard, workspace, timeline, graph, reports)</li>
+<li><strong>API gateway:</strong> authentication, authorisation, rate limiting</li>
+<li><strong>Core services:</strong> case, evidence, custody, search, reporting, audit</li>
+<li><strong>Ingestion and parsing pipeline:</strong> queue-based workers, plugin parsers</li>
+<li><strong>AI/ML services:</strong> triage, anomaly, NLP, vision, deepfake, authentication models, LLM assistant</li>
+<li><strong>Correlation engine:</strong> entity resolution, graph database, timeline builder</li>
+<li><strong>Storage:</strong> immutable evidence store, metadata database, search index, graph store, model registry</li>
+<li><strong>Security layer:</strong> key management, logging, integrity ledger</li>
+</ol>
+<p><strong>Suggested technology (to be confirmed):</strong> Python and FastAPI; React front end; PostgreSQL; OpenSearch/Elasticsearch; Neo4j; Redis/Celery or Kafka; MinIO (object storage); PyTorch; Docker and Kubernetes; Sleuth Kit and Volatility for low-level parsing.</p>
+<hr>
+<h2>5. Primary Workflow</h2>
+<ol>
+<li>Create case and set permissions</li>
+<li>Collect and ingest evidence (hash and seal on entry)</li>
+<li>Parse and extract artifacts</li>
+<li>AI triage and analysis</li>
+<li>Authenticate evidence and detect fraud or manipulation</li>
+<li>Correlate across sources</li>
+<li>Reconstruct the incident timeline and test hypotheses</li>
+<li>Review and validate findings (human in the loop)</li>
+<li>Generate report and certificate; sign off</li>
+<li>Archive case with the full audit trail</li>
+</ol>
+<hr>
+<h2>6. Constraints and Assumptions</h2>
+<ul>
+<li>Evidence must be acquired lawfully; the tool supports but does not replace legal process.</li>
+<li>AI findings are decision support only and must be validated by a qualified examiner.</li>
+<li>Hardware write-blocking is handled outside the software.</li>
+<li>Models must be tested and documented for court defensibility.</li>
+</ul>
+<h2>7. Suggested Phasing</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MVP</td>
+<td>F1 (core formats), F2, F3 (core), F9, F10 (basic), F11 (basic), F12 (core)</td>
+</tr>
+<tr>
+<td>Phase 2</td>
+<td>F4, F5, F7, F8</td>
+</tr>
+<tr>
+<td>Phase 3</td>
+<td>F6, advanced F13, cloud connectors, cross-case intelligence</td>
+</tr>
+</tbody>
+</table>
+<h2>8. Acceptance Criteria (Summary)</h2>
+<ul>
+<li>Every evidence item has a verified hash and a complete custody log.</li>
+<li>Authenticity analysis returns a score with explanation for images, video, audio, documents, and email.</li>
+<li>Evidence from at least three source types can be correlated into one graph and timeline.</li>
+<li>An incident timeline and narrative are generated with citations and exported in a signed report.</li>
+<li>All user and AI actions are auditable; the system runs fully offline.</li>
+</ul>
+
+</body></html>
