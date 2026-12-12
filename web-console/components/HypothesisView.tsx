@@ -202,7 +202,7 @@ export default function HypothesisView({ caseId }: Props) {
 
               {/* Assertion Breakdown */}
               <div className="space-y-1.5">
-                {result.evaluated_assertions.map((ea, idx) => (
+                {result.evaluated_assertions.map((ea: any, idx: number) => (
                   <div key={idx} className="p-2 bg-slate-900/30 border border-slate-900 rounded-lg text-xs space-y-1">
                     <div className="flex items-center justify-between">
                       <span className="text-slate-300 text-[11px] truncate max-w-[200px]">{ea.claim}</span>

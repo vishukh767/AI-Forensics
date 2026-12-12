@@ -12,14 +12,17 @@ export default function AttackGraph({ graphData, onNodeSelect }: Props) {
   const cyRef = useRef<cytoscape.Core | null>(null);
 
   useEffect(() => {
-    if (!containerRef.current || !graphData || !graphData.nodes.length) return;
+    if (!containerRef.current || !graphData) return;
+    const nodes = graphData.nodes || [];
+    const edges = graphData.edges || [];
+    if (!nodes.length) return;
 
     if (cyRef.current) {
       cyRef.current.destroy();
     }
 
     const elements = [
-      ...graphData.nodes.map((n) => ({
+      ...nodes.map((n) => ({
         group: 'nodes' as const,
         data: {
           id: String(n.data.id),
@@ -27,7 +30,7 @@ export default function AttackGraph({ graphData, onNodeSelect }: Props) {
           type: n.data.type || 'Entity',
         },
       })),
-      ...graphData.edges.map((e, idx) => ({
+      ...edges.map((e, idx) => ({
         group: 'edges' as const,
         data: {
           id: e.data.id || `e_${idx}`,

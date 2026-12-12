@@ -1,0 +1,5 @@
+transaction_date,utr,payer_vpa,payee_vpa,amount,status
+2026-10-02 17:25:00,UTR99281001,victim@okhdfcbank,swiggy@icici,450.00,SUCCESS
+2026-10-02 17:50:00,UTR99281002,victim@okhdfcbank,mother_dairy@paytm,120.00,SUCCESS
+2026-10-02 18:17:05,UTR99289943,victim@okhdfcbank,fraudster99@ybl,50000.00,SUCCESS
+2026-10-02 18:18:12,UTR99289944,victim@okhdfcbank,fraudster99@ybl,45000.00,SUCCESS

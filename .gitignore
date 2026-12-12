@@ -38,3 +38,7 @@ temp_vault/*.tmp_resaved.jpg
 # OS generated files
 .DS_Store
 Thumbs.db
+
+# Local keys, runtime DBs, and build caches
+forensic_keys/
+temp_vault/*.db

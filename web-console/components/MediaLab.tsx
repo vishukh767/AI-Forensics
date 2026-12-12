@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '@/lib/api';
 import { UploadCloud, AlertOctagon, CheckCircle2, Eye, Activity } from 'lucide-react';
 
 interface ELAResult {
@@ -17,7 +18,11 @@ interface ELAResult {
   };
 }
 
-export default function MediaLab() {
+interface Props {
+  isLightMode?: boolean;
+}
+
+export default function MediaLab({ isLightMode = false }: Props) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [report, setReport] = useState<ELAResult | null>(null);
@@ -35,7 +40,7 @@ export default function MediaLab() {
     formData.append('file', selectedFile);
 
     try {
-      const res = await axios.post<ELAResult>('http://127.0.0.1:8080/api/v1/analytics/ela', formData, {
+      const res = await axios.post<ELAResult>(`${API_BASE_URL}/api/v1/analytics/ela`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
       setReport(res.data);
@@ -46,7 +51,6 @@ export default function MediaLab() {
     }
   };
 
-  // Safe accessor fallbacks
   const verdictText = report?.tampering_verdict || report?.verdict || 'AUTHENTIC_IMAGE';
   const isTampered = verdictText.toLowerCase().includes('tamper') || verdictText.toLowerCase().includes('forg');
   const meanError = report?.metadata?.mean_error ?? 0;
@@ -55,98 +59,160 @@ export default function MediaLab() {
   const sha256Val = report?.metadata?.sha256 || 'Calculated on stream commit';
 
   return (
-    <div className="bg-slate-900/40 border border-slate-800 rounded-xl p-5 flex flex-col gap-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-sm font-semibold text-slate-200">
-          <Eye className="h-4 w-4 text-purple-400" /> AI Media Forgery & ELA Heatmap Lab
+    <div className={`p-6 rounded-xl border transition-colors shadow-sm flex flex-col gap-5 ${
+      isLightMode
+        ? 'bg-white border-slate-200 text-slate-800'
+        : 'bg-[#10141d] border-[#232b3d] text-[#f1f5f9]'
+    }`}>
+      {/* Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-inherit">
+        <div className="flex items-center gap-3">
+          <div className={`w-9 h-9 rounded-lg border flex items-center justify-center ${
+            isLightMode 
+              ? 'bg-purple-50 border-purple-200 text-purple-700' 
+              : 'bg-[#1d1628] border-[#392452] text-purple-400'
+          }`}>
+            <Eye className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 className="text-sm font-bold tracking-tight">
+              AI Error Level Analysis & Media Forgery Inspection
+            </h2>
+            <p className={`text-xs ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}>
+              Quantifies localized JPEG compression divergence to expose digital splicing and forged figures in invoices.
+            </p>
+          </div>
         </div>
-        <span className="text-xs font-mono text-slate-500">ISO/IEC 27037 Non-Destructive</span>
+
+        <span className={`text-[10px] font-mono px-2 py-0.5 rounded border font-semibold ${
+          isLightMode 
+            ? 'bg-slate-100 border-slate-200 text-slate-600' 
+            : 'bg-[#161c28] border-[#2a3449] text-slate-400'
+        }`}>
+          ISO/IEC 27037 NON-DESTRUCTIVE
+        </span>
       </div>
 
-      {/* File Upload Controls */}
-      <div className="flex items-center gap-3 bg-slate-950 p-3 rounded-lg border border-slate-800/80">
-        <input
-          type="file"
-          accept="image/*"
-          onChange={handleFileChange}
-          className="text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-700 cursor-pointer"
-        />
+      {/* Upload & Inspection Trigger */}
+      <div className={`p-4 rounded-lg border flex flex-wrap items-center justify-between gap-3 ${
+        isLightMode
+          ? 'bg-slate-50 border-slate-200'
+          : 'bg-[#0b0e14] border-[#1e2637]'
+      }`}>
+        <div className="flex items-center gap-3 min-w-0">
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleFileChange}
+            className="text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer"
+          />
+        </div>
+
         <button
           onClick={handleAnalyze}
           disabled={!selectedFile || loading}
-          className="bg-purple-600 hover:bg-purple-500 text-white px-4 py-1.5 rounded-md text-xs font-medium transition disabled:opacity-50 flex items-center gap-1.5 ml-auto"
+          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-xs font-semibold font-mono transition disabled:opacity-40 flex items-center gap-2 cursor-pointer shadow-xs ml-auto"
         >
           {loading ? (
             <>
-              <Activity className="h-3.5 w-3.5 animate-spin" /> Analyzing ELA...
+              <Activity className="h-4 w-4 animate-spin" />
+              <span>Analyzing Error Levels...</span>
             </>
           ) : (
             <>
-              <UploadCloud className="h-3.5 w-3.5" /> Scan Forgery
+              <UploadCloud className="h-4 w-4" />
+              <span>Execute ELA Scan</span>
             </>
           )}
         </button>
       </div>
 
-      {/* Side-by-Side Comparison Workspace */}
+      {/* Result Dossier Panel */}
       {report && (
-        <div className="space-y-4 pt-2">
+        <div className="space-y-5 animate-in fade-in duration-300">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Original Artifact */}
-            <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 flex flex-col items-center">
-              <span className="text-[11px] font-mono text-slate-400 mb-2">ORIGINAL EXHIBIT BIT-STREAM</span>
+            {/* Original Exhibit */}
+            <div className={`p-4 rounded-lg border flex flex-col items-center ${
+              isLightMode ? 'bg-slate-50 border-slate-200' : 'bg-[#0b0e14] border-[#1e2637]'
+            }`}>
+              <span className={`text-[10px] font-mono font-bold uppercase tracking-wider mb-3 ${
+                isLightMode ? 'text-slate-600' : 'text-slate-400'
+              }`}>
+                Original Exhibit Bitstream
+              </span>
               {report.original_url ? (
                 <img
                   src={report.original_url}
-                  alt="Original Evidence"
-                  className="rounded max-h-48 object-contain border border-slate-800"
+                  alt="Original Exhibit"
+                  className="max-h-64 rounded-md object-contain border border-inherit shadow-xs"
                 />
               ) : (
-                <div className="h-40 flex items-center justify-center text-xs font-mono text-slate-600">
-                  Bitstream Ingested
+                <div className="h-48 flex items-center justify-center text-xs font-mono text-slate-500">
+                  Exhibit Staged in Air-Gap Vault
                 </div>
               )}
             </div>
 
-            {/* ELA Differential Heatmap */}
-            <div className="bg-slate-950 p-3 rounded-lg border border-slate-800 flex flex-col items-center">
-              <span className="text-[11px] font-mono text-purple-400 mb-2">ELA COMPRESSION RESIDUAL HEATMAP</span>
+            {/* ELA Heatmap */}
+            <div className={`p-4 rounded-lg border flex flex-col items-center ${
+              isLightMode ? 'bg-slate-50 border-slate-200' : 'bg-[#0b0e14] border-[#1e2637]'
+            }`}>
+              <span className={`text-[10px] font-mono font-bold uppercase tracking-wider mb-3 ${
+                isLightMode ? 'text-purple-700' : 'text-purple-400'
+              }`}>
+                ELA High-Frequency Residual Divergence
+              </span>
               {report.heatmap_url ? (
                 <img
                   src={report.heatmap_url}
                   alt="ELA Heatmap"
-                  className="rounded max-h-48 object-contain border border-purple-900/50"
+                  className="max-h-64 rounded-md object-contain border border-purple-500/30 shadow-xs"
                 />
               ) : (
-                <div className="h-40 flex items-center justify-center text-xs font-mono text-slate-600">
-                  Heatmap Generated
+                <div className="h-48 flex items-center justify-center text-xs font-mono text-slate-500">
+                  Heatmap Matrix Initializing
                 </div>
               )}
             </div>
           </div>
 
-          {/* Forensic Verdict & Variance Ledger */}
-          <div className="bg-slate-950 p-3.5 rounded-lg border border-slate-800 text-xs font-mono flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <span className="text-slate-400">STATUTORY VERDICT:</span>
+          {/* Verdict Box */}
+          <div className={`p-4 rounded-lg border flex flex-col md:flex-row items-start md:items-center justify-between gap-4 font-mono text-xs ${
+            isTampered 
+              ? isLightMode 
+                ? 'bg-rose-50 border-rose-200 text-rose-900' 
+                : 'bg-[#210e14] border-[#4a1824] text-rose-300'
+              : isLightMode 
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-900' 
+                : 'bg-[#0e2116] border-[#184a28] text-emerald-300'
+          }`}>
+            <div className="flex items-center gap-3">
               {isTampered ? (
-                <span className="px-2 py-0.5 rounded text-[11px] bg-rose-500/20 text-rose-400 border border-rose-500/30 flex items-center gap-1 font-bold">
-                  <AlertOctagon className="h-3.5 w-3.5" /> {verdictText}
-                </span>
+                <AlertOctagon className="h-6 w-6 text-rose-500 shrink-0" />
               ) : (
-                <span className="px-2 py-0.5 rounded text-[11px] bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1 font-bold">
-                  <CheckCircle2 className="h-3.5 w-3.5" /> {verdictText}
-                </span>
+                <CheckCircle2 className="h-6 w-6 text-emerald-500 shrink-0" />
               )}
+              <div>
+                <span className="font-bold text-sm block">
+                  VERDICT: {verdictText.toUpperCase()}
+                </span>
+                <span className="text-[11px] opacity-80 font-sans">
+                  {isTampered 
+                    ? 'Compression variance exceeds natural baseline. Forensic indicators confirm artificial alteration.' 
+                    : 'Compression gradient uniform across bitstream. No localized manipulation detected.'}
+                </span>
+              </div>
             </div>
 
-            <div className="flex justify-between text-slate-400">
-              <span>Mean Resample Error: <b className="text-slate-200">{Number(meanError).toFixed(2)}</b></span>
-              <span>Max Discrepancy: <b className="text-slate-200">{maxDiscrepancy}</b></span>
-              <span>Confidence: <b className="text-purple-400">{(Number(confidence) * 100).toFixed(0)}%</b></span>
-            </div>
-            <div className="text-[10px] text-slate-500 truncate pt-1 border-t border-slate-800/80">
-              SHA-256: {sha256Val}
+            <div className="flex items-center gap-3 shrink-0 text-right">
+              <div>
+                <span className="text-[10px] opacity-70 block">CONFIDENCE SCORE</span>
+                <span className="font-bold text-sm">{(confidence * 100).toFixed(1)}%</span>
+              </div>
+              <div className="pl-3 border-l border-inherit">
+                <span className="text-[10px] opacity-70 block">MEAN ERROR</span>
+                <span className="font-bold">{meanError.toFixed(2)}</span>
+              </div>
             </div>
           </div>
         </div>
